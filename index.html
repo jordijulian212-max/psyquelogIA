@@ -4,1856 +4,1351 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Psyque — Psicología que transforma</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:wght@200;300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════
-   VARIABLES & RESET
-═══════════════════════════════════════════ */
 :root {
-  --cream:    #f7f3ee;
-  --warm:     #f0e9df;
-  --sand:     #e8ddd0;
-  --terracota:#c4785a;
-  --terra-lt: #d9957a;
-  --terra-dk: #a85e44;
-  --sage:     #7a9e8a;
-  --sage-lt:  #a8c4b4;
-  --ink:      #1e1a16;
-  --charcoal: #3a342e;
-  --brown:    #6b5c4e;
-  --muted:    #9a8a7a;
-  --border:   #ddd4c8;
-  --white:    #ffffff;
-  --shadow:   rgba(30,26,22,0.08);
+  --cream:#f7f3ee; --warm:#f0e9df; --sand:#e8ddd0;
+  --terra:#c4785a; --terra-lt:#d9957a; --terra-dk:#a85e44;
+  --sage:#7a9e8a; --ink:#1e1a16; --brown:#6b5c4e;
+  --muted:#9a8a7a; --border:#ddd4c8; --white:#fff;
+  --shadow:rgba(30,26,22,0.10);
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Nunito Sans',sans-serif;font-weight:300;overflow-x:hidden}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+/* ── PAGES ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
 
-body {
-  background: var(--cream);
-  color: var(--charcoal);
-  font-family: 'Nunito Sans', sans-serif;
-  font-weight: 300;
-  overflow-x: hidden;
-  cursor: none;
-}
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(247,243,238,0.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);box-shadow:0 2px 20px var(--shadow)}
+.logo{font-family:'Playfair Display',serif;font-size:26px;color:var(--ink);
+  text-decoration:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-dot{width:30px;height:30px;background:var(--terra);border-radius:50% 50% 50% 10%;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--brown);text-decoration:none;font-size:14px;transition:color .3s}
+.nav-links a:hover{color:var(--terra)}
+.nav-actions{display:flex;gap:12px}
+.btn{cursor:pointer;border:none;font-family:'Nunito Sans',sans-serif;border-radius:100px;
+  transition:all .3s;font-size:14px;font-weight:600;letter-spacing:.02em}
+.btn-ghost{background:none;border:1.5px solid var(--border);color:var(--brown);padding:9px 22px}
+.btn-ghost:hover{border-color:var(--terra);color:var(--terra)}
+.btn-primary{background:var(--terra);color:#fff;padding:10px 26px;
+  box-shadow:0 4px 16px rgba(196,120,90,.3)}
+.btn-primary:hover{background:var(--terra-dk);transform:translateY(-1px);box-shadow:0 8px 24px rgba(196,120,90,.4)}
+.btn-lg{padding:15px 40px;font-size:16px}
+.btn-outline{background:none;border:2px solid var(--border);color:var(--brown);padding:13px 28px}
+.btn-outline:hover{border-color:var(--terra);color:var(--terra)}
 
-/* ═══════════════════════════════════════════
-   CUSTOM CURSOR
-═══════════════════════════════════════════ */
-.cursor {
-  width: 8px; height: 8px;
-  background: var(--terracota);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%,-50%);
-  transition: width .2s, height .2s, background .2s;
-}
-.cursor-trail {
-  width: 32px; height: 32px;
-  border: 1.5px solid var(--terracota);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9998;
-  transform: translate(-50%,-50%);
-  transition: transform .35s cubic-bezier(.25,.46,.45,.94), width .3s, height .3s, opacity .3s;
-  opacity: 0.5;
-}
+/* ── HERO ── */
+#page-landing{padding-top:72px}
+.hero{min-height:calc(100vh - 72px);display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:60px;padding:60px 80px;max-width:1300px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(196,120,90,.1);border:1px solid rgba(196,120,90,.25);
+  padding:6px 16px;border-radius:100px;font-size:12px;font-weight:700;
+  color:var(--terra);letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--terra);
+  animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5.5vw,72px);
+  font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:22px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero p{font-size:17px;color:var(--brown);line-height:1.75;margin-bottom:40px;max-width:500px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.hero-trust{display:flex;gap:24px}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.trust-check{width:18px;height:18px;border-radius:50%;background:rgba(122,158,138,.2);
+  color:var(--sage);display:flex;align-items:center;justify-content:center;font-size:10px}
 
-/* ═══════════════════════════════════════════
-   ANIMATED BACKGROUND SHAPES
-═══════════════════════════════════════════ */
-.bg-shapes {
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 0; overflow: hidden;
-}
-.bg-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.35;
-  animation: float 18s ease-in-out infinite;
-}
-.bg-blob:nth-child(1) {
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, #e8c4b0 0%, transparent 70%);
-  top: -100px; right: -100px;
-  animation-delay: 0s;
-}
-.bg-blob:nth-child(2) {
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, #b8d4c4 0%, transparent 70%);
-  bottom: 10%; left: -80px;
-  animation-delay: -6s;
-}
-.bg-blob:nth-child(3) {
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, #f0d4c0 0%, transparent 70%);
-  top: 40%; left: 30%;
-  animation-delay: -12s;
-}
-@keyframes float {
-  0%,100% { transform: translate(0,0) scale(1); }
-  33%      { transform: translate(20px,-30px) scale(1.05); }
-  66%      { transform: translate(-15px,20px) scale(0.97); }
-}
+/* DEMO CHAT CARD */
+.demo-card{background:#fff;border-radius:20px;
+  box-shadow:0 24px 64px rgba(30,26,22,.12);border:1px solid var(--border);overflow:hidden}
+.demo-bar{background:var(--warm);padding:14px 20px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--border)}
+.demo-avatar{width:38px;height:38px;background:linear-gradient(135deg,var(--terra),var(--terra-lt));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.demo-info strong{display:block;font-size:14px;color:var(--ink)}
+.demo-info span{font-size:12px;color:var(--muted)}
+.online{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:12px;color:var(--sage)}
+.online::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sage);animation:pulse 2s infinite}
+.demo-messages{padding:20px;display:flex;flex-direction:column;gap:12px;height:260px;overflow-y:auto}
+.bubble{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.55}
+.bubble-ai{background:var(--warm);border-radius:4px 16px 16px 16px;color:var(--ink);align-self:flex-start}
+.bubble-user{background:var(--terra);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.typing{display:flex;gap:5px;padding:12px 16px;background:var(--warm);
+  border-radius:4px 16px 16px 16px;width:fit-content;align-self:flex-start}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.demo-input-row{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:10px}
+.demo-input{flex:1;background:var(--cream);border:1.5px solid var(--border);border-radius:100px;
+  padding:10px 18px;font-family:'Nunito Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;
+  transition:border-color .3s}
+.demo-input:focus{border-color:var(--terra)}
+.demo-send{width:38px;height:38px;background:var(--terra);border:none;border-radius:50%;
+  color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;flex-shrink:0}
+.demo-send:hover{background:var(--terra-dk);transform:scale(1.05)}
 
-/* ═══════════════════════════════════════════
-   NAVIGATION
-═══════════════════════════════════════════ */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  padding: 0 56px;
-  height: 76px;
-  display: flex; align-items: center; justify-content: space-between;
-  transition: all 0.4s ease;
-}
-nav.scrolled {
-  background: rgba(247,243,238,0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 30px var(--shadow);
-}
-.nav-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-weight: 400;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  display: flex; align-items: center; gap: 10px;
-}
-.logo-icon {
-  width: 32px; height: 32px;
-  background: var(--terracota);
-  border-radius: 50% 50% 50% 10%;
-  display: flex; align-items: center; justify-content: center;
-  color: white; font-size: 15px;
-}
-.nav-links {
-  display: flex; gap: 38px; list-style: none;
-}
-.nav-links a {
-  color: var(--brown);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  transition: color 0.3s;
-  position: relative;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute; bottom: -3px; left: 0; right: 0;
-  height: 1px; background: var(--terracota);
-  transform: scaleX(0); transition: transform 0.3s;
-  transform-origin: left;
-}
-.nav-links a:hover { color: var(--terracota); }
-.nav-links a:hover::after { transform: scaleX(1); }
-.nav-actions { display: flex; gap: 14px; align-items: center; }
+/* ── PROOF STRIP ── */
+.proof{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:28px 48px;display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap}
+.proof-item{text-align:center}
+.proof-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--terra)}
+.proof-lbl{font-size:12px;color:var(--muted);margin-top:3px}
+.proof-div{width:1px;height:44px;background:var(--border)}
 
-.btn { cursor: none; border: none; font-family: 'Nunito Sans', sans-serif; transition: all 0.3s; border-radius: 100px; letter-spacing: 0.04em; }
-.btn-outline {
-  background: none;
-  border: 1.5px solid var(--border);
-  color: var(--brown);
-  padding: 10px 26px;
-  font-size: 14px; font-weight: 400;
-}
-.btn-outline:hover {
-  border-color: var(--terracota);
-  color: var(--terracota);
-}
-.btn-fill {
-  background: var(--terracota);
-  color: var(--white);
-  padding: 11px 30px;
-  font-size: 14px; font-weight: 600;
-  box-shadow: 0 4px 20px rgba(196,120,90,0.3);
-}
-.btn-fill:hover {
-  background: var(--terra-dk);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(196,120,90,0.4);
-}
-.btn-large { padding: 16px 44px; font-size: 16px; }
+/* ── FEATURES ── */
+.section{padding:100px 80px;max-width:1200px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:700;color:var(--terra);letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-tag::before{content:'';width:24px;height:1.5px;background:var(--terra)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);
+  font-weight:400;color:var(--ink);line-height:1.15;margin-bottom:16px;letter-spacing:-.02em}
+.section-title em{font-style:italic;color:var(--terra)}
+.section-sub{font-size:16px;color:var(--brown);line-height:1.75;max-width:520px}
+.features-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);
+  border-radius:16px;overflow:hidden;border:2px solid var(--border)}
+.fcard{background:#fff;padding:40px 32px;transition:background .3s}
+.fcard:hover{background:var(--cream)}
+.fcard-icon{font-size:32px;margin-bottom:20px;display:block}
+.fcard h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;
+  color:var(--ink);margin-bottom:10px}
+.fcard p{font-size:14px;color:var(--brown);line-height:1.7}
+.fcard-pill{display:inline-block;margin-top:16px;font-size:11px;font-weight:700;
+  color:var(--terra);background:rgba(196,120,90,.1);border:1px solid rgba(196,120,90,.2);
+  padding:3px 12px;border-radius:100px}
 
-/* ═══════════════════════════════════════════
-   HERO
-═══════════════════════════════════════════ */
-.hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 120px 56px 80px;
-  gap: 60px;
-  position: relative; z-index: 1;
-  max-width: 1300px;
-  margin: 0 auto;
-}
-.hero-left { animation: slideRight 1s ease both; }
-.hero-right { animation: slideLeft 1s 0.2s ease both; }
-@keyframes slideRight {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideLeft {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
+/* ── PRICING ── */
+.pricing-wrap{padding:100px 80px;background:var(--warm);border-top:1px solid var(--border)}
+.pricing-inner{max-width:1100px;margin:0 auto}
+.pricing-header{text-align:center;margin-bottom:56px}
+.pricing-header .section-tag{justify-content:center}
+.pricing-header .section-tag::before{display:none}
+.billing-row{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:48px}
+.toggle-lbl{font-size:14px;color:var(--brown);transition:color .3s}
+.toggle-lbl.on{color:var(--ink);font-weight:600}
+.toggle-btn{width:52px;height:28px;background:var(--terra);border:none;border-radius:100px;
+  cursor:pointer;position:relative;transition:background .3s}
+.toggle-btn::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;
+  top:4px;left:4px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.toggle-btn.annual::after{transform:translateX(24px)}
+.save-tag{background:rgba(122,158,138,.15);border:1px solid rgba(122,158,138,.3);
+  color:var(--sage);font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:#fff;border:2px solid var(--border);border-radius:20px;padding:40px 32px;
+  position:relative;transition:all .3s}
+.plan:hover:not(.plan-featured){border-color:rgba(196,120,90,.4);transform:translateY(-4px);
+  box-shadow:0 16px 48px rgba(30,26,22,.1)}
+.plan-featured{background:var(--ink);border-color:var(--terra);
+  box-shadow:0 24px 64px rgba(30,26,22,.2);transform:translateY(-8px)}
+.plan-featured:hover{transform:translateY(-12px)}
+.plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--terra);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 20px;border-radius:100px;
+  box-shadow:0 4px 12px rgba(196,120,90,.4);white-space:nowrap}
+.plan-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;
+  color:var(--ink);margin-bottom:6px}
+.plan-featured .plan-name{color:var(--cream)}
+.plan-desc{font-size:13px;color:var(--muted);margin-bottom:28px}
+.plan-featured .plan-desc{color:rgba(247,243,238,.5)}
+.plan-price{display:flex;align-items:flex-start;gap:3px;padding-bottom:28px;margin-bottom:28px;
+  border-bottom:1px solid var(--border)}
+.plan-featured .plan-price{border-color:rgba(255,255,255,.1)}
+.p-sign{font-family:'Playfair Display',serif;font-size:20px;color:var(--terra);padding-top:8px}
+.p-val{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;color:var(--ink);line-height:1}
+.plan-featured .p-val{color:var(--cream)}
+.p-meta{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}
+.p-per{font-size:13px;color:var(--muted)}
+.p-note{font-size:11px;color:var(--sage);font-weight:600;margin-top:2px}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.plan-feats li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--brown);line-height:1.5}
+.plan-featured .plan-feats li{color:rgba(247,243,238,.7)}
+.plan-feats li.off{color:var(--muted)}
+.plan-featured .plan-feats li.off{color:rgba(247,243,238,.3)}
+.feat-ok{width:18px;height:18px;border-radius:50%;background:rgba(122,158,138,.2);
+  color:var(--sage);display:flex;align-items:center;justify-content:center;font-size:10px;
+  flex-shrink:0;margin-top:1px}
+.feat-no{width:18px;height:18px;border-radius:50%;background:rgba(154,138,122,.1);
+  color:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;
+  flex-shrink:0;margin-top:1px}
+.plan-btn{display:block;width:100%;padding:14px;text-align:center;border-radius:100px;
+  font-family:'Nunito Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .3s;border:2px solid var(--border);background:none;color:var(--brown)}
+.plan-btn:hover{border-color:var(--terra);color:var(--terra)}
+.plan-btn.solid{background:var(--terra);color:#fff;border-color:var(--terra);
+  box-shadow:0 6px 20px rgba(196,120,90,.35)}
+.plan-btn.solid:hover{background:var(--terra-dk);transform:translateY(-2px)}
+.plan-btn.ghost{background:rgba(255,255,255,.08);color:var(--cream);border-color:rgba(255,255,255,.15)}
+.plan-btn.ghost:hover{background:rgba(255,255,255,.18)}
 
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: rgba(196,120,90,0.1);
-  border: 1px solid rgba(196,120,90,0.25);
-  padding: 7px 18px; border-radius: 100px;
-  font-size: 12px; font-weight: 600;
-  color: var(--terracota);
-  letter-spacing: 0.1em; text-transform: uppercase;
-  margin-bottom: 32px;
-}
-.eyebrow-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--terracota);
-  animation: blink 2s infinite;
-}
-@keyframes blink {
-  0%,100% { opacity:1; } 50% { opacity:0.3; }
-}
+/* ── CTA BAND ── */
+.cta-band{background:linear-gradient(135deg,var(--terra),var(--terra-dk));
+  padding:100px 48px;text-align:center}
+.cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);
+  font-weight:400;color:#fff;line-height:1.15;margin-bottom:18px}
+.cta-band h2 em{font-style:italic;color:rgba(255,255,255,.7)}
+.cta-band p{font-size:17px;color:rgba(255,255,255,.75);max-width:480px;margin:0 auto 40px;line-height:1.7}
+.btn-white{background:#fff;color:var(--terra);padding:16px 48px;border-radius:100px;
+  font-family:'Nunito Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;
+  border:none;transition:all .3s;display:inline-block;letter-spacing:.03em}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.2)}
+.cta-note{font-size:13px;color:rgba(255,255,255,.55);margin-top:16px}
 
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(44px, 5.5vw, 76px);
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin-bottom: 28px;
-}
-.hero h1 em {
-  font-style: italic;
-  color: var(--terracota);
-  font-weight: 400;
-}
-.hero p {
-  font-size: 18px;
-  color: var(--brown);
-  line-height: 1.75;
-  margin-bottom: 44px;
-  font-weight: 300;
-  max-width: 520px;
-}
-.hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 52px; }
-.hero-reassurance {
-  display: flex; gap: 28px; align-items: center;
-}
-.reassurance-item {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; color: var(--muted);
-}
-.reassurance-item .tick {
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: rgba(122,158,138,0.2);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--sage); font-size: 10px; flex-shrink: 0;
-}
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:60px 80px 24px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;
+  padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .logo{color:var(--cream);margin-bottom:14px}
+.footer-brand p{font-size:14px;color:rgba(247,243,238,.4);line-height:1.7;max-width:240px}
+.footer-col h5{font-size:11px;font-weight:700;color:rgba(247,243,238,.3);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{font-size:14px;color:rgba(247,243,238,.45);text-decoration:none;transition:color .3s}
+.footer-col ul a:hover{color:var(--cream)}
+.footer-bottom{max-width:1100px;margin:0 auto;padding:20px 0;
+  display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:13px;color:rgba(247,243,238,.25)}
 
-/* HERO CARD / VISUAL */
-.hero-card-wrap {
-  position: relative;
-}
-.hero-card {
-  background: var(--white);
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 30px 80px rgba(30,26,22,0.12), 0 0 0 1px var(--border);
-  position: relative; z-index: 2;
-}
-.hero-card-header {
-  display: flex; align-items: center; gap: 14px;
-  margin-bottom: 28px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-.ai-avatar {
-  width: 48px; height: 48px;
-  background: linear-gradient(135deg, var(--terracota), var(--terra-lt));
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px; flex-shrink: 0;
-}
-.ai-name { font-weight: 600; color: var(--ink); font-size: 15px; }
-.ai-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.online-badge {
-  margin-left: auto;
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; color: var(--sage);
-  background: rgba(122,158,138,0.1);
-  padding: 5px 12px; border-radius: 100px;
-  border: 1px solid rgba(122,158,138,0.25);
-}
-.online-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); animation: blink 2s infinite; }
+/* ══════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════ */
+.overlay{position:fixed;inset:0;z-index:500;background:rgba(30,26,22,.65);
+  backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;padding:16px}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:24px;padding:48px 44px;width:100%;max-width:460px;
+  position:relative;transform:scale(.95) translateY(16px);
+  transition:transform .35s cubic-bezier(.34,1.3,.64,1);
+  box-shadow:0 32px 80px rgba(30,26,22,.25)}
+.overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--warm);border:none;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--brown);
+  display:flex;align-items:center;justify-content:center;transition:all .3s}
+.modal-close:hover{background:var(--sand)}
+.modal-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.modal-logo span{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink)}
+.modal-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:32px}
+.modal-tabs{display:flex;background:var(--warm);border-radius:10px;padding:4px;margin-bottom:28px;gap:4px}
+.mtab{flex:1;padding:10px;border-radius:8px;background:none;border:none;
+  font-family:'Nunito Sans',sans-serif;font-size:14px;color:var(--muted);cursor:pointer;transition:all .3s}
+.mtab.active{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 8px var(--shadow)}
+.mpanel{display:none}
+.mpanel.active{display:block}
+.fgroup{margin-bottom:16px}
+.flabel{display:block;font-size:11px;font-weight:700;color:var(--brown);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.finput{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;
+  padding:13px 16px;font-family:'Nunito Sans',sans-serif;font-size:15px;color:var(--ink);
+  outline:none;transition:border-color .3s}
+.finput:focus{border-color:var(--terra)}
+.finput::placeholder{color:var(--muted)}
+.fsubmit{width:100%;padding:15px;background:var(--terra);color:#fff;border:none;
+  border-radius:100px;font-family:'Nunito Sans',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .3s;margin-top:6px;box-shadow:0 4px 16px rgba(196,120,90,.3)}
+.fsubmit:hover{background:var(--terra-dk);transform:translateY(-1px)}
+.ferror{background:rgba(200,80,80,.1);border:1px solid rgba(200,80,80,.25);
+  border-radius:8px;padding:10px 14px;font-size:13px;color:#a83030;margin-bottom:14px;display:none}
+.fsuccess{background:rgba(122,158,138,.1);border:1px solid rgba(122,158,138,.3);
+  border-radius:8px;padding:10px 14px;font-size:13px;color:var(--sage);margin-bottom:14px;display:none}
+.fdivider{text-align:center;position:relative;margin:18px 0;color:var(--muted);font-size:13px}
+.fdivider::before,.fdivider::after{content:'';position:absolute;top:50%;width:calc(50% - 20px);height:1px;background:var(--border)}
+.fdivider::before{left:0}.fdivider::after{right:0}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbtn{padding:12px;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;
+  font-family:'Nunito Sans',sans-serif;font-size:13px;color:var(--brown);cursor:pointer;
+  transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.sbtn:hover{border-color:var(--terra);color:var(--terra)}
+.ffoot{text-align:center;font-size:12px;color:var(--muted);margin-top:16px}
+.ffoot a{color:var(--terra);text-decoration:none}
 
-.chat-messages { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
-.msg {
-  max-width: 80%;
-  padding: 14px 18px;
-  border-radius: 18px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.msg-ai {
-  background: var(--warm);
-  border-radius: 4px 18px 18px 18px;
-  color: var(--charcoal);
-  align-self: flex-start;
-}
-.msg-user {
-  background: var(--terracota);
-  color: var(--white);
-  border-radius: 18px 18px 4px 18px;
-  align-self: flex-end;
-  font-weight: 400;
-}
-.typing-indicator {
-  display: flex; gap: 5px; align-items: center;
-  padding: 12px 18px;
-  background: var(--warm);
-  border-radius: 4px 18px 18px 18px;
-  align-self: flex-start;
-  width: fit-content;
-}
-.typing-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%; background: var(--muted);
-  animation: bounce 1.2s infinite;
-}
-.typing-dot:nth-child(2) { animation-delay: 0.2s; }
-.typing-dot:nth-child(3) { animation-delay: 0.4s; }
-@keyframes bounce {
-  0%,60%,100% { transform: translateY(0); }
-  30% { transform: translateY(-6px); }
-}
-.chat-input-mock {
-  display: flex; gap: 10px; align-items: center;
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  padding: 10px 16px;
-}
-.chat-input-mock span { flex: 1; font-size: 14px; color: var(--muted); }
-.send-btn {
-  width: 34px; height: 34px;
-  background: var(--terracota);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: white; font-size: 14px; flex-shrink: 0;
-}
+/* ══════════════════════════════════════
+   APP PAGE (dashboard + chat)
+══════════════════════════════════════ */
+#page-app{display:none;background:var(--cream)}
+#page-app.active{display:flex;flex-direction:column;min-height:100vh}
+.app-nav{position:sticky;top:0;z-index:100;background:rgba(247,243,238,.95);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+  padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.app-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);
+  display:flex;align-items:center;gap:9px}
+.app-user{display:flex;align-items:center;gap:12px}
+.app-avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--terra),var(--terra-lt));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;font-weight:700}
+.app-username{font-size:14px;color:var(--brown)}
+.app-logout{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;
+  transition:color .3s;font-family:'Nunito Sans',sans-serif}
+.app-logout:hover{color:var(--terra)}
 
-/* Floating badges */
-.float-badge {
-  position: absolute;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 20px;
-  box-shadow: 0 8px 32px rgba(30,26,22,0.1);
-  display: flex; align-items: center; gap: 12px;
-  animation: floatBadge 4s ease-in-out infinite;
-}
-.float-badge:nth-child(2) { top: -24px; right: -24px; animation-delay: -2s; }
-.float-badge:nth-child(3) { bottom: 20px; left: -30px; animation-delay: -1s; }
-@keyframes floatBadge {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.badge-icon { font-size: 24px; }
-.badge-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--ink); }
-.badge-text span { font-size: 11px; color: var(--muted); }
+.app-body{display:grid;grid-template-columns:260px 1fr;flex:1;overflow:hidden;height:calc(100vh - 64px)}
 
-/* ═══════════════════════════════════════════
-   SOCIAL PROOF STRIP
-═══════════════════════════════════════════ */
-.proof-strip {
-  background: var(--white);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 32px 56px;
-  display: flex; align-items: center; justify-content: center;
-  gap: 60px;
-  position: relative; z-index: 1;
-}
-.proof-item { text-align: center; }
-.proof-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--terracota);
-  line-height: 1;
-}
-.proof-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
-.proof-divider { width: 1px; height: 48px; background: var(--border); }
+/* SIDEBAR */
+.sidebar{background:#fff;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:24px 16px;gap:4px;overflow-y:auto}
+.sidebar-section{font-size:10px;font-weight:700;color:var(--muted);
+  letter-spacing:.12em;text-transform:uppercase;padding:12px 12px 8px}
+.sidebar-item{display:flex;align-items:center;gap:11px;padding:10px 14px;
+  border-radius:10px;font-size:14px;color:var(--brown);cursor:pointer;transition:all .3s}
+.sidebar-item:hover{background:var(--warm);color:var(--ink)}
+.sidebar-item.active{background:rgba(196,120,90,.1);color:var(--terra);font-weight:600;
+  border:1px solid rgba(196,120,90,.2)}
+.sidebar-item .si-icon{font-size:17px;width:22px;text-align:center}
+.sidebar-plan{margin-top:auto;background:linear-gradient(135deg,rgba(196,120,90,.1),rgba(196,120,90,.05));
+  border:1px solid rgba(196,120,90,.2);border-radius:12px;padding:16px;text-align:center}
+.sidebar-plan p{font-size:12px;color:var(--brown);margin-bottom:10px;line-height:1.5}
+.sidebar-plan button{width:100%;padding:9px;background:var(--terra);color:#fff;border:none;
+  border-radius:100px;font-family:'Nunito Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 
-/* ═══════════════════════════════════════════
-   UTILITY & SECTIONS
-═══════════════════════════════════════════ */
-.section-wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 56px;
-  position: relative; z-index: 1;
-}
-.section-label {
-  font-size: 11px; font-weight: 600;
-  color: var(--terracota);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-  display: flex; align-items: center; gap: 10px;
-}
-.section-label::before {
-  content: '';
-  width: 28px; height: 1.5px;
-  background: var(--terracota);
-}
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(34px, 4vw, 54px);
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin-bottom: 18px;
-}
-.section-title em { font-style: italic; color: var(--terracota); }
-.section-sub {
-  font-size: 17px;
-  color: var(--brown);
-  line-height: 1.75;
-  max-width: 540px;
-  font-weight: 300;
-}
+/* MAIN CONTENT PANELS */
+.app-main{overflow:hidden;display:flex;flex-direction:column}
+.app-panel{display:none;flex:1;overflow-y:auto;padding:32px 40px}
+.app-panel.active{display:flex;flex-direction:column;flex:1}
 
-.reveal {
-  opacity: 0; transform: translateY(28px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
-}
-.reveal.in { opacity: 1; transform: translateY(0); }
+/* DASHBOARD PANEL */
+.dash-greeting{font-family:'Playfair Display',serif;font-size:28px;color:var(--ink);margin-bottom:6px}
+.dash-sub{font-size:15px;color:var(--muted);margin-bottom:32px}
+.dash-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.dcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;transition:all .3s}
+.dcard:hover{box-shadow:0 8px 24px var(--shadow);transform:translateY(-2px)}
+.dcard-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.dcard-val{font-family:'Playfair Display',serif;font-size:36px;color:var(--ink);line-height:1}
+.dcard-val.accent{color:var(--terra)}
+.dcard-bar{height:4px;background:var(--border);border-radius:2px;margin-top:10px}
+.dcard-fill{height:100%;background:var(--terra);border-radius:2px;transition:width 1s ease}
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;
+  cursor:pointer;transition:all .3s}
+.mcard:hover{border-color:rgba(196,120,90,.4);transform:translateY(-3px);box-shadow:0 12px 32px var(--shadow)}
+.mcard-icon{font-size:28px;margin-bottom:14px}
+.mcard h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:8px}
+.mcard p{font-size:13px;color:var(--brown);line-height:1.6}
+.mcard-prog{height:3px;background:var(--border);border-radius:2px;margin-top:14px}
+.mcard-fill{height:100%;background:var(--terra);border-radius:2px}
 
-/* ═══════════════════════════════════════════
-   FEATURES
-═══════════════════════════════════════════ */
-.features-section {
-  padding: 120px 0;
-}
-.features-intro {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
-  align-items: end; margin-bottom: 72px;
-}
-.features-grid {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
-  background: var(--border); border-radius: 20px; overflow: hidden;
-  border: 2px solid var(--border);
-}
-.feature-card {
-  background: var(--white);
-  padding: 44px 36px;
-  transition: background 0.35s, transform 0.35s;
-  cursor: none;
-  position: relative; overflow: hidden;
-}
-.feature-card::before {
-  content: '';
-  position: absolute; bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--terracota), var(--sage));
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 0.4s;
-}
-.feature-card:hover { background: var(--cream); }
-.feature-card:hover::before { transform: scaleX(1); }
+/* CHAT PANEL */
+.chat-panel{display:none;flex-direction:column;flex:1;height:calc(100vh - 64px);overflow:hidden}
+.chat-panel.active{display:flex}
+.chat-header{padding:20px 32px;border-bottom:1px solid var(--border);background:#fff;
+  display:flex;align-items:center;gap:14px;flex-shrink:0}
+.chat-header-avatar{width:44px;height:44px;background:linear-gradient(135deg,var(--terra),var(--terra-lt));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.chat-header-info strong{display:block;font-size:16px;color:var(--ink)}
+.chat-header-info span{font-size:13px;color:var(--sage)}
+.chat-header-info span::before{content:'● ';font-size:8px}
+.chat-messages-area{flex:1;overflow-y:auto;padding:24px 32px;
+  display:flex;flex-direction:column;gap:14px;background:var(--cream)}
+.chat-bubble{max-width:72%;padding:14px 18px;border-radius:18px;font-size:15px;line-height:1.6}
+.chat-bubble.ai{background:#fff;border-radius:4px 18px 18px 18px;color:var(--ink);
+  align-self:flex-start;border:1px solid var(--border);box-shadow:0 2px 8px var(--shadow)}
+.chat-bubble.user{background:var(--terra);color:#fff;border-radius:18px 18px 4px 18px;align-self:flex-end}
+.chat-bubble.ai .bubble-name{font-size:11px;font-weight:700;color:var(--terra);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.chat-typing{display:flex;gap:5px;padding:14px 18px;background:#fff;align-self:flex-start;
+  border-radius:4px 18px 18px 18px;border:1px solid var(--border)}
+.chat-typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:.2s}
+.chat-typing span:nth-child(3){animation-delay:.4s}
+.chat-input-area{padding:16px 32px;border-top:1px solid var(--border);background:#fff;flex-shrink:0}
+.chat-input-row{display:flex;gap:12px;align-items:flex-end}
+.chat-textarea{flex:1;background:var(--cream);border:1.5px solid var(--border);border-radius:14px;
+  padding:13px 18px;font-family:'Nunito Sans',sans-serif;font-size:15px;color:var(--ink);
+  outline:none;resize:none;transition:border-color .3s;max-height:120px;min-height:50px;line-height:1.5}
+.chat-textarea:focus{border-color:var(--terra)}
+.chat-send-btn{width:46px;height:46px;background:var(--terra);border:none;border-radius:50%;
+  color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s;flex-shrink:0}
+.chat-send-btn:hover{background:var(--terra-dk);transform:scale(1.05)}
+.chat-send-btn:disabled{background:var(--muted);cursor:not-allowed;transform:none}
+.chat-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 
-.f-icon {
-  font-size: 36px; margin-bottom: 22px;
-  display: block;
-  animation: iconFloat 3s ease-in-out infinite;
-}
-@keyframes iconFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-.feature-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px; font-weight: 400;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
-.feature-card p {
-  font-size: 14px; color: var(--brown);
-  line-height: 1.75;
-}
-.feature-pill {
-  display: inline-block; margin-top: 20px;
-  font-size: 11px; font-weight: 600;
-  color: var(--terracota);
-  background: rgba(196,120,90,0.1);
-  border: 1px solid rgba(196,120,90,0.2);
-  padding: 4px 14px; border-radius: 100px;
-  letter-spacing: 0.06em;
-}
+/* JOURNAL PANEL */
+.journal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.journal-header h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink)}
+.journal-entry-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:24px}
+.journal-entry-box textarea{width:100%;background:none;border:none;outline:none;
+  font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--ink);
+  line-height:1.75;resize:none;min-height:140px;color:var(--brown)}
+.journal-entry-box textarea::placeholder{color:var(--muted)}
+.mood-row{display:flex;gap:10px;margin-bottom:16px}
+.mood-btn{padding:8px 18px;border-radius:100px;border:1.5px solid var(--border);
+  background:none;font-size:14px;cursor:pointer;transition:all .3s}
+.mood-btn.selected,.mood-btn:hover{border-color:var(--terra);background:rgba(196,120,90,.08);color:var(--terra)}
+.journal-save{background:var(--terra);color:#fff;border:none;border-radius:100px;
+  padding:11px 28px;font-family:'Nunito Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s}
+.journal-save:hover{background:var(--terra-dk)}
+.entries-list{display:flex;flex-direction:column;gap:14px}
+.entry-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
+.entry-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.entry-date{font-size:12px;color:var(--muted)}
+.entry-mood{font-size:13px;color:var(--terra);font-weight:600}
+.entry-text{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;
+  color:var(--brown);line-height:1.65}
 
-/* ═══════════════════════════════════════════
-   PSYCHOLOGY MODULES
-═══════════════════════════════════════════ */
-.modules-section {
-  padding: 80px 0 120px;
-  background: var(--ink);
-  position: relative; overflow: hidden;
-}
-.modules-section::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-.modules-section .section-label { color: var(--terra-lt); }
-.modules-section .section-label::before { background: var(--terra-lt); }
-.modules-section .section-title { color: var(--cream); }
-.modules-section .section-title em { color: var(--terra-lt); }
-.modules-section .section-sub { color: rgba(247,243,238,0.5); }
+/* HABITS PANEL */
+.habits-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);margin-bottom:24px}
+.habit-list{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.habit-item{background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:16px 20px;display:flex;align-items:center;gap:14px}
+.habit-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:13px;transition:all .3s;flex-shrink:0}
+.habit-check.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.habit-check:not(.done):hover{border-color:var(--terra)}
+.habit-info{flex:1}
+.habit-name{font-size:15px;color:var(--ink);font-weight:600}
+.habit-streak{font-size:12px;color:var(--muted);margin-top:2px}
+.habit-streak strong{color:var(--terra)}
+.habit-add-box{background:#fff;border:1.5px dashed var(--border);border-radius:12px;
+  padding:20px;display:flex;gap:12px}
+.habit-add-box input{flex:1;border:1.5px solid var(--border);border-radius:8px;
+  padding:10px 14px;font-family:'Nunito Sans',sans-serif;font-size:14px;outline:none;
+  background:var(--cream);transition:border-color .3s}
+.habit-add-box input:focus{border-color:var(--terra)}
+.habit-add-btn{background:var(--terra);color:#fff;border:none;border-radius:8px;
+  padding:10px 20px;font-family:'Nunito Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
 
-.modules-header { margin-bottom: 60px; }
-.modules-grid {
-  display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
-}
-.module-card {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 16px; padding: 32px 28px;
-  transition: all 0.35s; cursor: none;
-}
-.module-card:hover {
-  background: rgba(255,255,255,0.08);
-  border-color: rgba(196,120,90,0.4);
-  transform: translateY(-6px);
-}
-.mod-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 48px; font-weight: 400;
-  color: rgba(196,120,90,0.25);
-  line-height: 1; margin-bottom: 20px;
-}
-.module-card h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 19px; font-weight: 400;
-  color: var(--cream); margin-bottom: 12px;
-}
-.module-card p { font-size: 13px; color: rgba(247,243,238,0.5); line-height: 1.7; }
-.mod-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
-.mod-tag {
-  font-size: 10px;
-  background: rgba(196,120,90,0.15);
-  color: var(--terra-lt);
-  padding: 3px 10px; border-radius: 100px;
-  letter-spacing: 0.06em;
-}
+/* Scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 
-/* ═══════════════════════════════════════════
-   HOW IT WORKS
-═══════════════════════════════════════════ */
-.how-section { padding: 120px 0; }
-.how-inner {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
-}
-.how-visual {
-  background: var(--white);
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 20px 60px var(--shadow);
-  border: 1px solid var(--border);
-}
-.progress-ring-wrap { text-align: center; margin-bottom: 32px; }
-.ring-svg { overflow: visible; }
-.ring-bg { fill: none; stroke: var(--sand); stroke-width: 8; }
-.ring-fill {
-  fill: none; stroke: var(--terracota); stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 283; stroke-dashoffset: 60;
-  transform: rotate(-90deg); transform-origin: center;
-  animation: fillRing 2s ease-out both;
-}
-@keyframes fillRing {
-  from { stroke-dashoffset: 283; }
-  to { stroke-dashoffset: 60; }
-}
-.ring-label {
-  font-family: 'Playfair Display', serif;
-  font-size: 28px; fill: var(--ink);
-}
-.ring-sub { font-size: 12px; fill: var(--muted); }
-.how-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.how-stat {
-  background: var(--cream);
-  border-radius: 12px; padding: 18px;
-  border: 1px solid var(--border);
-}
-.how-stat-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px; color: var(--terracota); line-height: 1;
-}
-.how-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-.how-steps { display: flex; flex-direction: column; }
-.how-step {
-  display: flex; gap: 28px;
-  padding: 36px 0; border-bottom: 1px solid var(--border);
-  transition: transform 0.3s;
-  cursor: none;
-}
-.how-step:last-child { border-bottom: none; }
-.how-step:hover { transform: translateX(6px); }
-.step-circle {
-  width: 52px; height: 52px; flex-shrink: 0;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px; color: var(--brown);
-  transition: all 0.3s; background: var(--white);
-}
-.how-step:hover .step-circle {
-  background: var(--terracota);
-  border-color: var(--terracota);
-  color: var(--white);
-}
-.step-body h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px; font-weight: 400;
-  color: var(--ink); margin-bottom: 8px;
-}
-.step-body p { font-size: 14px; color: var(--brown); line-height: 1.7; }
-
-/* ═══════════════════════════════════════════
-   TESTIMONIALS
-═══════════════════════════════════════════ */
-.testimonials-section {
-  padding: 120px 0;
-  background: var(--warm);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.testimonials-grid {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
-  margin-top: 60px;
-}
-.tcard {
-  background: var(--white);
-  border-radius: 20px; padding: 36px;
-  border: 1px solid var(--border);
-  transition: all 0.35s; cursor: none;
-  position: relative;
-}
-.tcard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 60px rgba(30,26,22,0.1);
-  border-color: rgba(196,120,90,0.3);
-}
-.quote-icon {
-  font-family: 'Playfair Display', serif;
-  font-size: 64px; color: var(--sand);
-  line-height: 0.5; margin-bottom: 20px; display: block;
-}
-.tcard blockquote {
-  font-family: 'Libre Baskerville', serif;
-  font-style: italic;
-  font-size: 16px; color: var(--charcoal);
-  line-height: 1.7; margin-bottom: 28px;
-  font-weight: 400;
-}
-.t-author { display: flex; align-items: center; gap: 14px; }
-.t-avatar {
-  width: 44px; height: 44px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 18px; color: var(--white);
-  flex-shrink: 0;
-}
-.t-name { font-size: 15px; font-weight: 600; color: var(--ink); }
-.t-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.t-stars { margin-left: auto; color: var(--terracota); font-size: 13px; letter-spacing: 2px; }
-
-/* ═══════════════════════════════════════════
-   PRICING
-═══════════════════════════════════════════ */
-.pricing-section { padding: 120px 0; }
-.pricing-header { text-align: center; margin-bottom: 20px; }
-.pricing-header .section-label { justify-content: center; }
-.pricing-header .section-label::before { display: none; }
-.pricing-header .section-sub { margin: 0 auto; text-align: center; }
-
-/* BILLING TOGGLE */
-.billing-toggle {
-  display: flex; align-items: center; gap: 16px;
-  justify-content: center; margin: 36px 0 56px;
-}
-.toggle-text { font-size: 14px; color: var(--brown); transition: color 0.3s; }
-.toggle-text.active { color: var(--ink); font-weight: 600; }
-.toggle-switch {
-  width: 56px; height: 30px;
-  background: var(--terracota);
-  border-radius: 100px;
-  cursor: none; border: none;
-  position: relative; transition: background 0.3s;
-}
-.toggle-switch::after {
-  content: '';
-  position: absolute;
-  width: 22px; height: 22px;
-  background: white;
-  border-radius: 50%;
-  top: 4px; left: 4px;
-  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-.toggle-switch.monthly::after { transform: none; }
-.toggle-switch.annual::after { transform: translateX(26px); }
-.save-chip {
-  background: rgba(122,158,138,0.15);
-  border: 1px solid rgba(122,158,138,0.3);
-  color: var(--sage);
-  font-size: 11px; font-weight: 600;
-  padding: 4px 12px; border-radius: 100px;
-  letter-spacing: 0.06em;
-}
-
-/* PLANS */
-.plans-grid {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
-}
-.plan-card {
-  background: var(--white);
-  border: 2px solid var(--border);
-  border-radius: 24px; padding: 44px 36px;
-  position: relative; transition: all 0.35s;
-  cursor: none;
-}
-.plan-card:hover:not(.featured) {
-  border-color: rgba(196,120,90,0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(30,26,22,0.1);
-}
-.plan-card.featured {
-  background: var(--ink);
-  border-color: var(--terracota);
-  box-shadow: 0 30px 80px rgba(30,26,22,0.25);
-  transform: translateY(-8px) scale(1.01);
-}
-.plan-card.featured:hover { transform: translateY(-14px) scale(1.01); }
-
-.featured-tag {
-  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-  background: var(--terracota);
-  color: var(--white);
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 6px 24px; border-radius: 100px;
-  white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(196,120,90,0.4);
-}
-.plan-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px; font-weight: 400;
-  color: var(--ink); margin-bottom: 8px;
-}
-.plan-card.featured .plan-name { color: var(--cream); }
-.plan-desc { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
-.plan-card.featured .plan-desc { color: rgba(247,243,238,0.5); }
-
-.plan-price {
-  display: flex; align-items: flex-start; gap: 4px;
-  padding-bottom: 32px; margin-bottom: 32px;
-  border-bottom: 1px solid var(--border);
-}
-.plan-card.featured .plan-price { border-color: rgba(255,255,255,0.1); }
-.price-sign { font-size: 22px; color: var(--terracota); font-family: 'Playfair Display', serif; padding-top: 8px; }
-.price-val {
-  font-family: 'Playfair Display', serif;
-  font-size: 58px; font-weight: 400; color: var(--ink); line-height: 1;
-}
-.plan-card.featured .price-val { color: var(--cream); }
-.price-right { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 8px; }
-.price-per { font-size: 13px; color: var(--muted); }
-.price-annual { font-size: 11px; color: var(--sage); font-weight: 600; margin-top: 2px; }
-
-.plan-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
-.plan-features li {
-  display: flex; align-items: flex-start; gap: 12px;
-  font-size: 14px; color: var(--brown); line-height: 1.5;
-}
-.plan-card.featured .plan-features li { color: rgba(247,243,238,0.7); }
-.feat-check {
-  width: 20px; height: 20px; flex-shrink: 0;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px; margin-top: 1px;
-}
-.feat-check.ok { background: rgba(122,158,138,0.2); color: var(--sage); }
-.feat-check.no { background: rgba(154,138,122,0.1); color: var(--muted); }
-.plan-features li.disabled { color: var(--muted); }
-.plan-card.featured .plan-features li.disabled { color: rgba(247,243,238,0.3); }
-
-.plan-cta {
-  display: block; width: 100%;
-  padding: 15px; text-align: center;
-  border-radius: 100px; font-family: 'Nunito Sans', sans-serif;
-  font-size: 15px; font-weight: 600;
-  cursor: none; transition: all 0.3s;
-  text-decoration: none; border: none; letter-spacing: 0.04em;
-}
-.plan-cta.outline {
-  background: none; border: 2px solid var(--border);
-  color: var(--brown);
-}
-.plan-cta.outline:hover {
-  border-color: var(--terracota); color: var(--terracota);
-}
-.plan-cta.solid {
-  background: var(--terracota); color: white;
-  box-shadow: 0 6px 24px rgba(196,120,90,0.35);
-}
-.plan-cta.solid:hover {
-  background: var(--terra-dk);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 36px rgba(196,120,90,0.45);
-}
-.plan-cta.light {
-  background: rgba(255,255,255,0.1); color: var(--cream);
-  border: 2px solid rgba(255,255,255,0.15);
-}
-.plan-cta.light:hover {
-  background: rgba(255,255,255,0.2);
-}
-
-.pricing-note { text-align: center; margin-top: 36px; font-size: 13px; color: var(--muted); }
-.pricing-note a { color: var(--terracota); text-decoration: none; }
-
-/* ═══════════════════════════════════════════
-   FAQ
-═══════════════════════════════════════════ */
-.faq-section { padding: 100px 0 120px; background: var(--white); border-top: 1px solid var(--border); }
-.faq-inner { max-width: 720px; margin: 0 auto; }
-.faq-header { text-align: center; margin-bottom: 56px; }
-.faq-header .section-label { justify-content: center; }
-.faq-header .section-label::before { display: none; }
-
-.faq-item { border-bottom: 1px solid var(--border); }
-.faq-q {
-  width: 100%; background: none; border: none;
-  display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  padding: 24px 0; cursor: none;
-  text-align: left;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 16px; color: var(--ink); font-weight: 400;
-  transition: color 0.3s;
-}
-.faq-q:hover { color: var(--terracota); }
-.faq-icon {
-  width: 28px; height: 28px; flex-shrink: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--terracota); font-size: 16px;
-  transition: all 0.3s; background: none;
-}
-.faq-item.open .faq-icon {
-  background: var(--terracota); border-color: var(--terracota);
-  color: white; transform: rotate(45deg);
-}
-.faq-a {
-  max-height: 0; overflow: hidden;
-  transition: max-height 0.45s ease, padding 0.45s;
-  font-size: 15px; color: var(--brown); line-height: 1.75;
-}
-.faq-item.open .faq-a { max-height: 300px; padding-bottom: 24px; }
-
-/* ═══════════════════════════════════════════
-   CTA BAND
-═══════════════════════════════════════════ */
-.cta-band {
-  padding: 120px 56px;
-  background: linear-gradient(135deg, var(--terracota) 0%, var(--terra-dk) 100%);
-  text-align: center; position: relative; overflow: hidden;
-}
-.cta-band::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='40' cy='40' r='2' fill='rgba(255,255,255,0.06)'/%3E%3C/g%3E%3C/svg%3E");
-}
-.cta-band h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px,5vw,66px); font-weight: 400;
-  color: var(--white); line-height: 1.15;
-  letter-spacing: -0.02em; margin-bottom: 20px;
-  position: relative;
-}
-.cta-band h2 em { font-style: italic; color: rgba(255,255,255,0.7); }
-.cta-band p {
-  font-size: 18px; color: rgba(255,255,255,0.75);
-  max-width: 500px; margin: 0 auto 44px; line-height: 1.7;
-  position: relative;
-}
-.btn-white {
-  background: var(--white); color: var(--terracota);
-  padding: 18px 52px; border-radius: 100px;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 16px; font-weight: 700;
-  cursor: none; border: none; transition: all 0.3s;
-  position: relative; display: inline-block; text-decoration: none;
-  letter-spacing: 0.04em;
-}
-.btn-white:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.25);
-}
-.cta-note { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 20px; position: relative; }
-
-/* ═══════════════════════════════════════════
-   LOGIN MODAL
-═══════════════════════════════════════════ */
-.overlay {
-  position: fixed; inset: 0; z-index: 500;
-  background: rgba(30,26,22,0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.35s;
-}
-.overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--white);
-  border-radius: 28px; padding: 52px 48px;
-  width: 100%; max-width: 460px;
-  position: relative;
-  transform: scale(0.95) translateY(20px);
-  transition: transform 0.35s cubic-bezier(.34,1.3,.64,1);
-  box-shadow: 0 40px 100px rgba(30,26,22,0.25);
-}
-.overlay.open .modal { transform: scale(1) translateY(0); }
-.modal-close {
-  position: absolute; top: 20px; right: 20px;
-  background: var(--cream); border: none;
-  width: 32px; height: 32px; border-radius: 50%;
-  cursor: none; font-size: 16px; color: var(--brown);
-  transition: all 0.3s; display: flex; align-items: center; justify-content: center;
-}
-.modal-close:hover { background: var(--sand); color: var(--ink); }
-
-.modal-logo {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 6px; justify-content: center;
-}
-.modal-logo-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px; color: var(--ink);
-}
-.modal-tagline { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 36px; }
-
-.modal-tabs {
-  display: flex; border-radius: 12px;
-  background: var(--cream); padding: 4px;
-  margin-bottom: 32px; gap: 4px;
-}
-.tab-btn {
-  flex: 1; padding: 11px; border-radius: 9px;
-  background: none; border: none;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 14px; color: var(--muted);
-  cursor: none; transition: all 0.3s; font-weight: 400;
-}
-.tab-btn.active {
-  background: var(--white); color: var(--ink); font-weight: 600;
-  box-shadow: 0 2px 8px rgba(30,26,22,0.1);
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
-
-.form-group { margin-bottom: 18px; }
-.form-label {
-  display: block; font-size: 12px; font-weight: 600;
-  color: var(--brown); letter-spacing: 0.07em; text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.form-input {
-  width: 100%; background: var(--cream);
-  border: 1.5px solid var(--border); border-radius: 12px;
-  padding: 14px 18px; font-family: 'Nunito Sans', sans-serif;
-  font-size: 15px; color: var(--ink); outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s; cursor: none;
-}
-.form-input:focus {
-  border-color: var(--terracota);
-  box-shadow: 0 0 0 3px rgba(196,120,90,0.12);
-}
-.form-input::placeholder { color: var(--muted); }
-.form-submit {
-  width: 100%; padding: 16px;
-  background: var(--terracota); color: white;
-  border: none; border-radius: 100px;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 15px; font-weight: 700; cursor: none;
-  transition: all 0.3s; margin-top: 6px;
-  letter-spacing: 0.05em;
-  box-shadow: 0 6px 24px rgba(196,120,90,0.3);
-}
-.form-submit:hover {
-  background: var(--terra-dk);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 36px rgba(196,120,90,0.4);
-}
-.or-divider {
-  text-align: center; position: relative;
-  margin: 20px 0; color: var(--muted); font-size: 13px;
-}
-.or-divider::before, .or-divider::after {
-  content: ''; position: absolute; top: 50%;
-  width: calc(50% - 22px); height: 1px; background: var(--border);
-}
-.or-divider::before { left: 0; } .or-divider::after { right: 0; }
-.social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.social-btn {
-  padding: 13px; background: var(--cream);
-  border: 1.5px solid var(--border); border-radius: 12px;
-  font-family: 'Nunito Sans', sans-serif; font-size: 14px;
-  color: var(--brown); cursor: none; transition: all 0.3s;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-}
-.social-btn:hover { border-color: var(--terracota); color: var(--terracota); background: rgba(196,120,90,0.05); }
-.modal-footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
-.modal-footer a { color: var(--terracota); text-decoration: none; }
-
-/* ═══════════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════════ */
-footer {
-  background: var(--ink); padding: 72px 56px 0;
-  position: relative; z-index: 1;
-}
-.footer-grid {
-  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 60px; max-width: 1200px; margin: 0 auto;
-  padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.footer-brand .nav-logo { color: var(--cream); margin-bottom: 16px; display: inline-flex; }
-.footer-brand .nav-logo .logo-icon { background: rgba(196,120,90,0.8); }
-.footer-brand p { font-size: 14px; color: rgba(247,243,238,0.45); line-height: 1.7; max-width: 260px; }
-.footer-newsletter { margin-top: 28px; }
-.footer-newsletter input {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 8px; padding: 12px 16px;
-  font-family: 'Nunito Sans', sans-serif; font-size: 14px;
-  color: var(--cream); width: 100%; outline: none; margin-bottom: 10px;
-}
-.footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
-.footer-newsletter button {
-  width: 100%; padding: 12px;
-  background: var(--terracota); border: none;
-  border-radius: 8px; color: white;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 14px; font-weight: 600; cursor: none;
-  transition: background 0.3s;
-}
-.footer-newsletter button:hover { background: var(--terra-lt); }
-.footer-col h5 {
-  font-size: 11px; font-weight: 700;
-  color: rgba(247,243,238,0.3);
-  letter-spacing: 0.14em; text-transform: uppercase;
-  margin-bottom: 22px;
-}
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.footer-col ul a {
-  font-size: 14px; color: rgba(247,243,238,0.5);
-  text-decoration: none; transition: color 0.3s;
-}
-.footer-col ul a:hover { color: var(--cream); }
-.footer-bottom {
-  max-width: 1200px; margin: 0 auto;
-  padding: 24px 0; display: flex; justify-content: space-between; align-items: center;
-}
-.footer-bottom p { font-size: 13px; color: rgba(247,243,238,0.3); }
-.footer-socials { display: flex; gap: 12px; }
-.social-icon {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.12);
-  display: flex; align-items: center; justify-content: center;
-  color: rgba(247,243,238,0.4); font-size: 14px;
-  transition: all 0.3s; text-decoration: none;
-}
-.social-icon:hover { border-color: var(--terracota); color: var(--terracota); }
-
-/* ═══════════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════════ */
-@media (max-width: 960px) {
-  nav { padding: 0 24px; }
-  .nav-links { display: none; }
-  .hero { grid-template-columns: 1fr; padding: 110px 24px 60px; }
-  .hero-right { display: none; }
-  .proof-strip { flex-wrap: wrap; gap: 30px; padding: 28px 24px; }
-  .proof-divider { display: none; }
-  .section-wrap { padding: 0 24px; }
-  .features-intro { grid-template-columns: 1fr; gap: 30px; }
-  .features-grid { grid-template-columns: 1fr; }
-  .modules-grid { grid-template-columns: 1fr 1fr; }
-  .how-inner { grid-template-columns: 1fr; }
-  .testimonials-grid { grid-template-columns: 1fr; }
-  .plans-grid { grid-template-columns: 1fr; }
-  .plan-card.featured { transform: none; }
-  footer { padding: 60px 24px 0; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
-  .cta-band { padding: 80px 24px; }
-  .modal { padding: 40px 28px; margin: 0 16px; border-radius: 20px; }
-}
-@media (max-width: 600px) {
-  .modules-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .social-row { grid-template-columns: 1fr; }
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:40px 24px}
+  .hero-right{display:none}
+  .section{padding:70px 24px}
+  .features-intro{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr}
+  .pricing-wrap{padding:70px 24px}
+  .plans{grid-template-columns:1fr}
+  .plan-featured{transform:none}
+  footer{padding:48px 24px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .proof{padding:24px;gap:30px}
+  .proof-div{display:none}
+  .app-body{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .dash-cards{grid-template-columns:1fr 1fr}
+  .modules-grid{grid-template-columns:1fr}
+  .chat-messages-area,.chat-input-area{padding:16px}
 }
 </style>
 </head>
 <body>
 
-<!-- CURSOR -->
-<div class="cursor" id="cur"></div>
-<div class="cursor-trail" id="trail"></div>
+<!-- ══════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════ -->
+<div id="page-landing" class="page active">
 
-<!-- BG SHAPES -->
-<div class="bg-shapes">
-  <div class="bg-blob"></div>
-  <div class="bg-blob"></div>
-  <div class="bg-blob"></div>
-</div>
-
-<!-- ═══ NAV ═══ -->
-<nav id="nav">
-  <a href="#" class="nav-logo">
-    <div class="logo-icon">ψ</div>
-    Psyque
-  </a>
-  <ul class="nav-links">
-    <li><a href="#features">Herramientas</a></li>
-    <li><a href="#modules">Módulos</a></li>
-    <li><a href="#how">Método</a></li>
-    <li><a href="#pricing">Precios</a></li>
-  </ul>
-  <div class="nav-actions">
-    <button class="btn btn-outline" onclick="openModal()">Iniciar sesión</button>
-    <button class="btn btn-fill" onclick="openModal('reg')">Prueba gratuita</button>
-  </div>
-</nav>
-
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">
-      <span class="eyebrow-dot"></span>
-      Psicología aplicada con IA
+  <nav id="main-nav">
+    <div class="logo" onclick="scrollTo(0,0)">
+      <div class="logo-dot">ψ</div>Psyque
     </div>
-    <h1>Entiéndete.<br>Supérate.<br><em>Florece.</em></h1>
-    <p>Psyque te guía a través de técnicas respaldadas por la ciencia psicológica. Terapia cognitivo-conductual, mindfulness, gestión emocional y crecimiento personal — todo personalizado para ti, disponible 24/7.</p>
-    <div class="hero-actions">
-      <button class="btn btn-fill btn-large" onclick="openModal('reg')">Comenzar gratis 14 días</button>
-      <button class="btn btn-outline btn-large" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Cómo funciona</button>
+    <ul class="nav-links">
+      <li><a href="#features">Herramientas</a></li>
+      <li><a href="#pricing">Precios</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="openAuth('login')">Iniciar sesión</button>
+      <button class="btn btn-primary" onclick="openAuth('register')">Prueba gratis</button>
     </div>
-    <div class="hero-reassurance">
-      <div class="reassurance-item"><div class="tick">✓</div>Sin tarjeta de crédito</div>
-      <div class="reassurance-item"><div class="tick">✓</div>Privacidad total</div>
-      <div class="reassurance-item"><div class="tick">✓</div>Cancela cuando quieras</div>
-    </div>
-  </div>
+  </nav>
 
-  <div class="hero-right">
-    <div class="hero-card-wrap">
-      <div class="float-badge" style="top:-24px;right:-20px;">
-        <span class="badge-icon">🧠</span>
-        <div class="badge-text">
-          <strong>+40.000 ejercicios</strong>
-          <span>Completados hoy</span>
-        </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="pulse"></span>Psicología con IA · Basada en evidencia</div>
+      <h1>Entiéndete.<br>Supérate.<br><em>Florece.</em></h1>
+      <p>Tu psicóloga de IA personal disponible 24/7. Técnicas de TCC, mindfulness y psicología positiva, completamente personalizadas para ti.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="openAuth('register')">Comenzar gratis — 14 días</button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Ver planes</button>
       </div>
-      <div class="hero-card">
-        <div class="hero-card-header">
-          <div class="ai-avatar">ψ</div>
-          <div>
-            <div class="ai-name">Psy — Tu guía IA</div>
-            <div class="ai-role">Psicóloga cognitiva virtual</div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="trust-check">✓</div>Sin tarjeta de crédito</div>
+        <div class="trust-item"><div class="trust-check">✓</div>Privacidad total</div>
+        <div class="trust-item"><div class="trust-check">✓</div>Cancela cuando quieras</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="demo-card">
+        <div class="demo-bar">
+          <div class="demo-avatar">ψ</div>
+          <div class="demo-info">
+            <strong>Psy — IA Coach</strong>
+            <span>Psicóloga cognitiva virtual</span>
           </div>
-          <div class="online-badge"><div class="online-dot"></div>En línea</div>
+          <div class="online">En línea</div>
         </div>
-        <div class="chat-messages">
-          <div class="msg msg-ai">Hola, ¿cómo te has sentido hoy? Recuerda que no hay respuestas correctas o incorrectas 🌿</div>
-          <div class="msg msg-user">Un poco ansioso por el trabajo, la verdad</div>
-          <div class="msg msg-ai">Entiendo. La ansiedad laboral es muy común. Vamos a practicar la técnica 5-4-3-2-1 para anclar tu mente al presente. ¿Empezamos?</div>
-          <div class="typing-indicator">
-            <div class="typing-dot"></div>
-            <div class="typing-dot"></div>
-            <div class="typing-dot"></div>
-          </div>
+        <div class="demo-messages" id="demo-msgs">
+          <div class="bubble bubble-ai">Hola 🌿 ¿Cómo te has sentido hoy? Cuéntame lo que quieras, estoy aquí para escucharte.</div>
         </div>
-        <div class="chat-input-mock">
-          <span>Escribe cómo te sientes...</span>
-          <div class="send-btn">➤</div>
-        </div>
-      </div>
-      <div class="float-badge" style="bottom:10px;left:-30px;">
-        <span class="badge-icon">🌱</span>
-        <div class="badge-text">
-          <strong>Racha de 21 días</strong>
-          <span>¡Sigue así!</span>
+        <div class="demo-input-row">
+          <input class="demo-input" id="demo-input" placeholder="Escribe cómo te sientes..." onkeydown="if(event.key==='Enter')sendDemo()">
+          <button class="demo-send" onclick="sendDemo()">➤</button>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- PROOF -->
+  <div class="proof">
+    <div class="proof-item"><div class="proof-num">1.8M</div><div class="proof-lbl">Personas ayudadas</div></div>
+    <div class="proof-div"></div>
+    <div class="proof-item"><div class="proof-num">96%</div><div class="proof-lbl">Mejoran en 30 días</div></div>
+    <div class="proof-div"></div>
+    <div class="proof-item"><div class="proof-num">4.9★</div><div class="proof-lbl">Valoración media</div></div>
+    <div class="proof-div"></div>
+    <div class="proof-item"><div class="proof-num">24/7</div><div class="proof-lbl">Disponibilidad</div></div>
   </div>
-</section>
 
-<!-- ═══ PROOF STRIP ═══ -->
-<div class="proof-strip reveal">
-  <div class="proof-item"><div class="proof-num">1.8M</div><div class="proof-label">Personas ayudadas</div></div>
-  <div class="proof-divider"></div>
-  <div class="proof-item"><div class="proof-num">96%</div><div class="proof-label">Mejoran en 30 días</div></div>
-  <div class="proof-divider"></div>
-  <div class="proof-item"><div class="proof-num">4.9★</div><div class="proof-label">Valoración media</div></div>
-  <div class="proof-divider"></div>
-  <div class="proof-item"><div class="proof-num">200+</div><div class="proof-label">Técnicas psicológicas</div></div>
-  <div class="proof-divider"></div>
-  <div class="proof-item"><div class="proof-num">24/7</div><div class="proof-label">Disponibilidad</div></div>
-</div>
-
-<!-- ═══ FEATURES ═══ -->
-<section class="features-section" id="features">
-  <div class="section-wrap">
-    <div class="features-intro reveal">
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="features-intro">
       <div>
-        <div class="section-label">Herramientas</div>
+        <div class="section-tag">Herramientas</div>
         <h2 class="section-title">Ciencia psicológica<br>en tus <em>manos</em></h2>
       </div>
-      <p class="section-sub">No es una app de meditación más. Psyque combina las técnicas más efectivas de la psicología moderna con inteligencia artificial para ofrecer una experiencia verdaderamente transformadora.</p>
+      <p class="section-sub">Psyque combina las técnicas más efectivas de la psicología moderna con inteligencia artificial para una experiencia transformadora.</p>
     </div>
-    <div class="features-grid reveal">
-      <div class="feature-card">
-        <span class="f-icon">💬</span>
-        <h3>Terapia Cognitiva con IA</h3>
-        <p>Identifica y transforma patrones de pensamiento negativos con técnicas de TCC guiadas por nuestra IA entrenada en psicología clínica.</p>
-        <span class="feature-pill">TCC · ACT · DBT</span>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon">🧘</span>
-        <h3>Mindfulness Guiado</h3>
-        <p>Más de 300 meditaciones y ejercicios de atención plena adaptados a tu nivel y objetivos. Desde 2 minutos hasta sesiones profundas.</p>
-        <span class="feature-pill">MBSR certificado</span>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon">📔</span>
-        <h3>Diario Terapéutico IA</h3>
-        <p>Escribe, procesa y comprende tus emociones. La IA analiza tu estado emocional y te sugiere reflexiones y ejercicios personalizados.</p>
-        <span class="feature-pill">NLP emocional</span>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon">📊</span>
-        <h3>Seguimiento Emocional</h3>
-        <p>Visualiza tu evolución emocional con gráficas intuitivas. Detecta patrones, identifica desencadenantes y celebra tus avances.</p>
-        <span class="feature-pill">Análisis de humor</span>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon">🎯</span>
-        <h3>Planes de Crecimiento</h3>
-        <p>Programas estructurados de 4 a 12 semanas para objetivos específicos: gestión de ansiedad, autoestima, duelo, relaciones y más.</p>
-        <span class="feature-pill">Basado en evidencia</span>
-      </div>
-      <div class="feature-card">
-        <span class="f-icon">🤝</span>
-        <h3>Comunidad de Apoyo</h3>
-        <p>Grupos de apoyo moderados, retos semanales y conexión con personas que comparten tus objetivos. Nunca camines solo.</p>
-        <span class="feature-pill">Moderación experta</span>
-      </div>
+    <div class="features-grid">
+      <div class="fcard"><span class="fcard-icon">💬</span><h3>IA Coach Personal</h3><p>Conversaciones terapéuticas reales con IA entrenada en psicología clínica. TCC, ACT y DBT aplicadas a tu situación.</p><span class="fcard-pill">Chat en tiempo real</span></div>
+      <div class="fcard"><span class="fcard-icon">📔</span><h3>Diario Terapéutico</h3><p>Escribe y procesa tus emociones con guía inteligente. Análisis de patrones y reflexiones personalizadas cada día.</p><span class="fcard-pill">Análisis emocional</span></div>
+      <div class="fcard"><span class="fcard-icon">🔄</span><h3>Seguimiento de Hábitos</h3><p>Construye hábitos saludables con neurociencia aplicada. Rachas, recordatorios y celebra cada pequeño avance.</p><span class="fcard-pill">Neurohábitos</span></div>
+      <div class="fcard"><span class="fcard-icon">🎯</span><h3>Módulos Psicológicos</h3><p>Programas de 4-12 semanas para ansiedad, autoestima, relaciones, duelo y mucho más. Validados científicamente.</p><span class="fcard-pill">Basado en evidencia</span></div>
+      <div class="fcard"><span class="fcard-icon">📊</span><h3>Panel de Progreso</h3><p>Visualiza tu evolución con métricas reales. Entiende tu bienestar emocional semana a semana con datos concretos.</p><span class="fcard-pill">Analytics personales</span></div>
+      <div class="fcard"><span class="fcard-icon">🧘</span><h3>Mindfulness Guiado</h3><p>Meditaciones y ejercicios de atención plena adaptados a tu nivel. Desde 2 minutos hasta sesiones profundas.</p><span class="fcard-pill">MBSR certificado</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══ MODULES ═══ -->
-<section class="modules-section" id="modules">
-  <div class="section-wrap">
-    <div class="modules-header reveal">
-      <div class="section-label">Módulos psicológicos</div>
-      <h2 class="section-title" style="max-width:600px">Cada área de tu<br>bienestar, <em>cubierta</em></h2>
-      <p class="section-sub" style="margin-top:16px">Programas estructurados creados por psicólogos clínicos y validados científicamente.</p>
-    </div>
-    <div class="modules-grid reveal">
-      <div class="module-card">
-        <div class="mod-num">01</div>
-        <h4>Ansiedad & Estrés</h4>
-        <p>Técnicas de regulación del sistema nervioso, respiración, exposición gradual y reestructuración cognitiva para recuperar la calma.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">TCC</span><span class="mod-tag">Exposición</span><span class="mod-tag">Respiración</span>
-        </div>
+  <!-- PRICING -->
+  <div class="pricing-wrap" id="pricing">
+    <div class="pricing-inner">
+      <div class="pricing-header">
+        <div class="section-tag">Planes y precios</div>
+        <h2 class="section-title">Invierte en tu <em>bienestar mental</em></h2>
+        <p class="section-sub" style="margin:0 auto;text-align:center">Sin compromisos. Comienza gratis y actualiza cuando quieras.</p>
       </div>
-      <div class="module-card">
-        <div class="mod-num">02</div>
-        <h4>Autoestima & Autoconcepto</h4>
-        <p>Trabaja tu diálogo interno, identifica creencias limitantes y construye una autoimagen sólida y compasiva con ejercicios probados.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">CFT</span><span class="mod-tag">Autocompasión</span><span class="mod-tag">Narrativa</span>
-        </div>
+      <div class="billing-row">
+        <span class="toggle-lbl on" id="lbl-m">Mensual</span>
+        <button class="toggle-btn annual" id="bill-toggle" onclick="toggleBilling()"></button>
+        <span class="toggle-lbl" id="lbl-a">Anual</span>
+        <span class="save-tag">Ahorra 40%</span>
       </div>
-      <div class="module-card">
-        <div class="mod-num">03</div>
-        <h4>Relaciones & Vínculos</h4>
-        <p>Comprende tu estilo de apego, mejora tu comunicación y aprende a establecer límites saludables en todas tus relaciones.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">Apego</span><span class="mod-tag">CNV</span><span class="mod-tag">Límites</span>
+      <div class="plans">
+        <!-- FREE -->
+        <div class="plan">
+          <div class="plan-name">Esencial</div>
+          <div class="plan-desc">Para comenzar tu camino</div>
+          <div class="plan-price">
+            <span class="p-sign">€</span>
+            <span class="p-val">0</span>
+            <div class="p-meta"><span class="p-per">/mes</span><span class="p-note">Siempre gratis</span></div>
+          </div>
+          <ul class="plan-feats">
+            <li><span class="feat-ok">✓</span>5 sesiones de chat/mes con IA</li>
+            <li><span class="feat-ok">✓</span>Diario emocional básico</li>
+            <li><span class="feat-ok">✓</span>3 hábitos activos</li>
+            <li><span class="feat-ok">✓</span>1 módulo psicológico</li>
+            <li class="off"><span class="feat-no">–</span>Chat ilimitado con IA</li>
+            <li class="off"><span class="feat-no">–</span>Todos los módulos</li>
+          </ul>
+          <button class="plan-btn" onclick="openAuth('register')">Comenzar gratis</button>
         </div>
-      </div>
-      <div class="module-card">
-        <div class="mod-num">04</div>
-        <h4>Gestión Emocional</h4>
-        <p>Desarrolla inteligencia emocional, aprende a regular emociones intensas con técnicas DBT y mejora tu regulación afectiva.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">DBT</span><span class="mod-tag">IE</span><span class="mod-tag">Regulación</span>
+        <!-- PRO -->
+        <div class="plan plan-featured">
+          <div class="plan-badge">✦ Más popular</div>
+          <div class="plan-name">Crecimiento</div>
+          <div class="plan-desc">La experiencia completa</div>
+          <div class="plan-price">
+            <span class="p-sign" style="color:var(--terra-lt)">€</span>
+            <span class="p-val" id="pp-pro">14</span>
+            <div class="p-meta">
+              <span class="p-per" style="color:rgba(247,243,238,.4)">/mes</span>
+              <span class="p-note" id="pp-pro-n">Facturado anualmente</span>
+            </div>
+          </div>
+          <ul class="plan-feats">
+            <li><span class="feat-ok">✓</span>Chat ilimitado con IA coach</li>
+            <li><span class="feat-ok">✓</span>Todos los módulos psicológicos</li>
+            <li><span class="feat-ok">✓</span>Diario terapéutico avanzado</li>
+            <li><span class="feat-ok">✓</span>Hábitos ilimitados</li>
+            <li><span class="feat-ok">✓</span>Analytics de bienestar</li>
+            <li><span class="feat-ok">✓</span>14 días gratis incluidos</li>
+          </ul>
+          <button class="plan-btn solid" onclick="openAuth('register')">Empezar 14 días gratis</button>
         </div>
-      </div>
-      <div class="module-card">
-        <div class="mod-num">05</div>
-        <h4>Duelo & Pérdidas</h4>
-        <p>Acompañamiento respetuoso en procesos de duelo. Comprende las fases, procesa el dolor y encuentra sentido con herramientas terapéuticas.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">Duelo</span><span class="mod-tag">Sentido</span><span class="mod-tag">Logoterapia</span>
-        </div>
-      </div>
-      <div class="module-card">
-        <div class="mod-num">06</div>
-        <h4>Bienestar & Propósito</h4>
-        <p>Psicología positiva aplicada: identifica tus fortalezas, define tus valores y diseña una vida con propósito genuino y satisfacción duradera.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">PERMA</span><span class="mod-tag">Fortalezas</span><span class="mod-tag">Valores</span>
-        </div>
-      </div>
-      <div class="module-card">
-        <div class="mod-num">07</div>
-        <h4>Sueño & Descanso</h4>
-        <p>Higiene del sueño, TCC para el insomnio, relajación muscular progresiva y técnicas para mejorar la calidad de tu descanso.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">TCC-I</span><span class="mod-tag">Higiene</span><span class="mod-tag">Relajación</span>
-        </div>
-      </div>
-      <div class="module-card">
-        <div class="mod-num">08</div>
-        <h4>Hábitos & Disciplina</h4>
-        <p>Neurociencia del cambio de hábitos, psicología de la motivación intrínseca y estrategias para construir rutinas que perduran.</p>
-        <div class="mod-tags">
-          <span class="mod-tag">Neurohábitos</span><span class="mod-tag">Motivación</span><span class="mod-tag">Identidad</span>
+        <!-- PREMIUM -->
+        <div class="plan">
+          <div class="plan-name">Transformación</div>
+          <div class="plan-desc">Con psicólogo humano real</div>
+          <div class="plan-price">
+            <span class="p-sign">€</span>
+            <span class="p-val" id="pp-pre">39</span>
+            <div class="p-meta">
+              <span class="p-per">/mes</span>
+              <span class="p-note" id="pp-pre-n">Facturado anualmente</span>
+            </div>
+          </div>
+          <ul class="plan-feats">
+            <li><span class="feat-ok">✓</span>Todo lo de Crecimiento</li>
+            <li><span class="feat-ok">✓</span>2 sesiones/mes con psicólogo real</li>
+            <li><span class="feat-ok">✓</span>Plan terapéutico personalizado</li>
+            <li><span class="feat-ok">✓</span>Acceso prioritario 24h</li>
+            <li><span class="feat-ok">✓</span>Informes mensuales</li>
+            <li><span class="feat-ok">✓</span>Gestión de crisis</li>
+          </ul>
+          <button class="plan-btn" onclick="openAuth('register')">Comenzar ahora</button>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ═══ HOW IT WORKS ═══ -->
-<section class="how-section" id="how">
-  <div class="section-wrap">
-    <div class="how-inner">
-      <div class="how-visual reveal">
-        <div class="progress-ring-wrap">
-          <svg class="ring-svg" width="180" height="180" viewBox="0 0 100 100">
-            <circle class="ring-bg" cx="50" cy="50" r="45"/>
-            <circle class="ring-fill" cx="50" cy="50" r="45"/>
-            <text class="ring-label" x="50" y="53" text-anchor="middle">78%</text>
-            <text class="ring-sub" x="50" y="66" text-anchor="middle">Bienestar</text>
-          </svg>
-        </div>
-        <div class="how-stats">
-          <div class="how-stat">
-            <div class="how-stat-num">21</div>
-            <div class="how-stat-label">Días de racha 🔥</div>
-          </div>
-          <div class="how-stat">
-            <div class="how-stat-num">94%</div>
-            <div class="how-stat-label">Ansiedad reducida</div>
-          </div>
-          <div class="how-stat">
-            <div class="how-stat-num">48</div>
-            <div class="how-stat-label">Ejercicios completados</div>
-          </div>
-          <div class="how-stat">
-            <div class="how-stat-num">7/7</div>
-            <div class="how-stat-label">Estado de ánimo estable</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <div class="section-label">El método Psyque</div>
-        <h2 class="section-title" style="margin-bottom:16px">Tu camino hacia el<br><em>bienestar real</em></h2>
-        <p class="section-sub" style="margin-bottom:48px">Un proceso estructurado, basado en evidencia, que se adapta a tu ritmo y necesidades únicas.</p>
-        <div class="how-steps">
-          <div class="how-step">
-            <div class="step-circle">1</div>
-            <div class="step-body">
-              <h4>Evaluación psicológica inicial</h4>
-              <p>En 10 minutos, nuestro cuestionario validado evalúa tu estado emocional, identifica áreas de trabajo y crea tu perfil psicológico único.</p>
-            </div>
-          </div>
-          <div class="how-step">
-            <div class="step-circle">2</div>
-            <div class="step-body">
-              <h4>Plan personalizado con IA</h4>
-              <p>La IA diseña un programa a medida con los módulos, técnicas y ejercicios más adecuados para tus objetivos y circunstancias.</p>
-            </div>
-          </div>
-          <div class="how-step">
-            <div class="step-circle">3</div>
-            <div class="step-body">
-              <h4>Práctica guiada diaria</h4>
-              <p>Sesiones de 10-20 minutos al día, guiadas por tu IA coach. Cada sesión adapta su contenido a tu estado emocional actual.</p>
-            </div>
-          </div>
-          <div class="how-step">
-            <div class="step-circle">4</div>
-            <div class="step-body">
-              <h4>Seguimiento y evolución</h4>
-              <p>Mide tu progreso con métricas reales. El sistema aprende de ti y ajusta continuamente tu programa para maximizar resultados.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <!-- CTA -->
+  <div class="cta-band">
+    <h2>Tu bienestar mental<br><em>no puede esperar</em></h2>
+    <p>Únete a más de 1.8 millones de personas transformando su relación con su mente.</p>
+    <button class="btn-white" onclick="openAuth('register')">Comenzar gratis ahora →</button>
+    <p class="cta-note">14 días gratis · Sin tarjeta · Cancela cuando quieras</p>
   </div>
-</section>
 
-<!-- ═══ TESTIMONIALS ═══ -->
-<section class="testimonials-section">
-  <div class="section-wrap">
-    <div class="reveal" style="text-align:center">
-      <div class="section-label" style="justify-content:center"><span style="width:28px;height:1.5px;background:var(--terracota);display:inline-block"></span>&nbsp;&nbsp;Testimonios reales</div>
-      <h2 class="section-title" style="text-align:center">Vidas que<br><em>han cambiado</em></h2>
-    </div>
-    <div class="testimonials-grid reveal">
-      <div class="tcard">
-        <span class="quote-icon">"</span>
-        <blockquote>Llevaba años con ansiedad crónica. En 6 semanas con Psyque he aprendido más sobre mi mente que en años leyendo libros de autoayuda. Es como tener una psicóloga en el bolsillo.</blockquote>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#c4785a,#d9957a)">M</div>
-          <div>
-            <div class="t-name">Marta González</div>
-            <div class="t-role">Profesora, 34 años · Madrid</div>
-          </div>
-          <div class="t-stars">★★★★★</div>
-        </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-dot">ψ</div>Psyque</div>
+        <p>Psicología accesible para todos. Herramientas basadas en evidencia para el bienestar mental.</p>
       </div>
-      <div class="tcard">
-        <span class="quote-icon">"</span>
-        <blockquote>Después de mi divorcio pensé que nunca volvería a sentirme bien. El módulo de duelo y las sesiones diarias me ayudaron a reconstruirme. Hoy me reconozco y me quiero.</blockquote>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#7a9e8a,#a8c4b4)">J</div>
-          <div>
-            <div class="t-name">Javier Moreno</div>
-            <div class="t-role">Ingeniero, 41 años · Barcelona</div>
-          </div>
-          <div class="t-stars">★★★★★</div>
-        </div>
-      </div>
-      <div class="tcard">
-        <span class="quote-icon">"</span>
-        <blockquote>Soy psicóloga y recomiendo Psyque a mis pacientes como complemento entre sesiones. La calidad del contenido y la personalización de la IA es impresionante. Herramienta de referencia.</blockquote>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#6b5c4e,#9a8a7a)">A</div>
-          <div>
-            <div class="t-name">Ana Soto, Psy.D.</div>
-            <div class="t-role">Psicóloga clínica · Valencia</div>
-          </div>
-          <div class="t-stars">★★★★★</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PRICING ═══ -->
-<section class="pricing-section" id="pricing">
-  <div class="section-wrap">
-    <div class="pricing-header reveal">
-      <div class="section-label">Planes y precios</div>
-      <h2 class="section-title">Invierte en<br>tu <em>bienestar mental</em></h2>
-      <p class="section-sub">Sin compromisos. Sin letra pequeña. Comienza gratis y actualiza cuando quieras.</p>
-    </div>
-    <div class="billing-toggle reveal">
-      <span class="toggle-text active" id="lbl-monthly">Mensual</span>
-      <button class="toggle-switch annual" id="billing-toggle" onclick="toggleBilling()"></button>
-      <span class="toggle-text" id="lbl-annual">Anual</span>
-      <span class="save-chip">Ahorra 40%</span>
-    </div>
-    <div class="plans-grid reveal">
-
-      <!-- FREE -->
-      <div class="plan-card">
-        <div class="plan-name">Esencial</div>
-        <div class="plan-desc">Para comenzar tu camino de bienestar</div>
-        <div class="plan-price">
-          <span class="price-sign">€</span>
-          <span class="price-val" id="price-free">0</span>
-          <div class="price-right">
-            <span class="price-per">/mes</span>
-            <span class="price-annual">Para siempre gratis</span>
-          </div>
-        </div>
-        <ul class="plan-features">
-          <li><span class="feat-check ok">✓</span>Evaluación psicológica inicial</li>
-          <li><span class="feat-check ok">✓</span>5 ejercicios diarios</li>
-          <li><span class="feat-check ok">✓</span>Diario emocional básico</li>
-          <li><span class="feat-check ok">✓</span>1 módulo a elegir</li>
-          <li><span class="feat-check ok">✓</span>Seguimiento semanal</li>
-          <li class="disabled"><span class="feat-check no">–</span>IA coach personalizada</li>
-          <li class="disabled"><span class="feat-check no">–</span>Módulos ilimitados</li>
-          <li class="disabled"><span class="feat-check no">–</span>Sesiones en vivo</li>
+      <div class="footer-col">
+        <h5>Producto</h5>
+        <ul>
+          <li><a href="#">Chat con IA</a></li>
+          <li><a href="#">Módulos</a></li>
+          <li><a href="#">Diario</a></li>
+          <li><a href="#">Hábitos</a></li>
         </ul>
-        <button class="plan-cta outline" onclick="openModal('reg')">Comenzar gratis</button>
       </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Términos</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Psyque. Todos los derechos reservados.</p>
+      <p style="color:rgba(247,243,238,.2);font-size:12px">Hecho con ❤️ para el bienestar mental</p>
+    </div>
+  </footer>
+</div><!-- /page-landing -->
 
-      <!-- PRO — FEATURED -->
-      <div class="plan-card featured">
-        <div class="featured-tag">✦ Más popular</div>
-        <div class="plan-name">Crecimiento</div>
-        <div class="plan-desc">La experiencia completa de bienestar</div>
-        <div class="plan-price">
-          <span class="price-sign" style="color:var(--terra-lt)">€</span>
-          <span class="price-val" id="price-pro">14</span>
-          <div class="price-right">
-            <span class="price-per" style="color:rgba(247,243,238,0.4)">/mes</span>
-            <span class="price-annual" id="price-pro-note">Facturado anualmente · €168/año</span>
+<!-- ══════════════════════════════════════
+     APP PAGE
+══════════════════════════════════════ -->
+<div id="page-app" class="page">
+  <nav class="app-nav">
+    <div class="app-logo"><div class="logo-dot">ψ</div>Psyque</div>
+    <div class="app-user">
+      <div class="app-avatar" id="app-avatar">U</div>
+      <span class="app-username" id="app-username">Usuario</span>
+      <button class="app-logout" onclick="logout()">Salir →</button>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">Principal</div>
+      <div class="sidebar-item active" id="si-dashboard" onclick="showPanel('dashboard')">
+        <span class="si-icon">⊞</span> Dashboard
+      </div>
+      <div class="sidebar-item" id="si-chat" onclick="showPanel('chat')">
+        <span class="si-icon">💬</span> Chat con Psy
+      </div>
+      <div class="sidebar-section">Herramientas</div>
+      <div class="sidebar-item" id="si-journal" onclick="showPanel('journal')">
+        <span class="si-icon">📔</span> Diario emocional
+      </div>
+      <div class="sidebar-item" id="si-habits" onclick="showPanel('habits')">
+        <span class="si-icon">🔄</span> Mis hábitos
+      </div>
+      <div class="sidebar-plan">
+        <p>✦ Desbloquea todos los módulos con el plan Crecimiento</p>
+        <button onclick="showPage('landing');document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Ver planes</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="app-main">
+
+      <!-- DASHBOARD -->
+      <div class="app-panel active" id="panel-dashboard">
+        <div class="dash-greeting" id="dash-greeting">Buenos días 🌿</div>
+        <div class="dash-sub">Aquí tienes tu resumen de bienestar</div>
+        <div class="dash-cards">
+          <div class="dcard">
+            <div class="dcard-label">Racha actual</div>
+            <div class="dcard-val accent" id="d-streak">0</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">días consecutivos</div>
+          </div>
+          <div class="dcard">
+            <div class="dcard-label">Sesiones de chat</div>
+            <div class="dcard-val" id="d-sessions">0</div>
+            <div class="dcard-bar"><div class="dcard-fill" id="d-sessions-bar" style="width:0%"></div></div>
+          </div>
+          <div class="dcard">
+            <div class="dcard-label">Entradas diario</div>
+            <div class="dcard-val" id="d-entries">0</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">escritas esta semana</div>
+          </div>
+          <div class="dcard">
+            <div class="dcard-label">Hábitos hoy</div>
+            <div class="dcard-val" id="d-habits-done">0/0</div>
+            <div class="dcard-bar"><div class="dcard-fill" id="d-habits-bar" style="width:0%"></div></div>
           </div>
         </div>
-        <ul class="plan-features">
-          <li><span class="feat-check ok">✓</span>Todo lo del plan Esencial</li>
-          <li><span class="feat-check ok">✓</span>IA coach 100% personalizada</li>
-          <li><span class="feat-check ok">✓</span>Todos los módulos psicológicos</li>
-          <li><span class="feat-check ok">✓</span>Ejercicios y meditaciones ilimitadas</li>
-          <li><span class="feat-check ok">✓</span>Análisis emocional avanzado</li>
-          <li><span class="feat-check ok">✓</span>Planes de 4-12 semanas</li>
-          <li><span class="feat-check ok">✓</span>Comunidad privada</li>
-          <li class="disabled"><span class="feat-check no">–</span>Sesiones con psicólogo real</li>
-        </ul>
-        <button class="plan-cta solid" onclick="openModal('reg')">Empezar 14 días gratis</button>
-      </div>
-
-      <!-- PREMIUM -->
-      <div class="plan-card">
-        <div class="plan-name">Transformación</div>
-        <div class="plan-desc">Con acompañamiento profesional humano</div>
-        <div class="plan-price">
-          <span class="price-sign">€</span>
-          <span class="price-val" id="price-premium">39</span>
-          <div class="price-right">
-            <span class="price-per">/mes</span>
-            <span class="price-annual" id="price-premium-note">Facturado anualmente · €468/año</span>
+        <div class="section-tag" style="margin-bottom:16px">Módulos psicológicos</div>
+        <div class="modules-grid">
+          <div class="mcard" onclick="showPanel('chat')">
+            <div class="mcard-icon">😰</div>
+            <h4>Ansiedad & Estrés</h4>
+            <p>Técnicas de regulación y reestructuración cognitiva para recuperar la calma.</p>
+            <div class="mcard-prog"><div class="mcard-fill" style="width:35%"></div></div>
+          </div>
+          <div class="mcard" onclick="showPanel('chat')">
+            <div class="mcard-icon">💪</div>
+            <h4>Autoestima</h4>
+            <p>Transforma tu diálogo interno y construye una autoimagen sólida.</p>
+            <div class="mcard-prog"><div class="mcard-fill" style="width:10%"></div></div>
+          </div>
+          <div class="mcard" onclick="showPanel('chat')">
+            <div class="mcard-icon">🤝</div>
+            <h4>Relaciones</h4>
+            <p>Comprende tu estilo de apego y mejora tus vínculos.</p>
+            <div class="mcard-prog"><div class="mcard-fill" style="width:0%"></div></div>
           </div>
         </div>
-        <ul class="plan-features">
-          <li><span class="feat-check ok">✓</span>Todo lo del plan Crecimiento</li>
-          <li><span class="feat-check ok">✓</span>2 sesiones/mes con psicólogo real</li>
-          <li><span class="feat-check ok">✓</span>Acceso prioritario 24h</li>
-          <li><span class="feat-check ok">✓</span>Plan terapéutico personalizado</li>
-          <li><span class="feat-check ok">✓</span>Informes mensuales detallados</li>
-          <li><span class="feat-check ok">✓</span>Gestión de crisis disponible</li>
-          <li><span class="feat-check ok">✓</span>Historial compartible con terapeuta</li>
-          <li><span class="feat-check ok">✓</span>Acceso para familiares (+1)</li>
-        </ul>
-        <button class="plan-cta outline" onclick="openModal('reg')">Comenzar ahora</button>
       </div>
-    </div>
-    <p class="pricing-note reveal">
-      ¿Eres profesional de la salud mental? <a href="#">Consulta nuestro plan para clínicas y terapeutas →</a>
-    </p>
+
+      <!-- CHAT PANEL -->
+      <div class="chat-panel" id="panel-chat">
+        <div class="chat-header">
+          <div class="chat-header-avatar">ψ</div>
+          <div class="chat-header-info">
+            <strong>Psy — Tu psicóloga IA</strong>
+            <span>En línea · Responde al instante</span>
+          </div>
+        </div>
+        <div class="chat-messages-area" id="chat-messages">
+          <div class="chat-bubble ai">
+            <div class="bubble-name">Psy</div>
+            Hola 🌿 Soy Psy, tu psicóloga personal con IA. Estoy aquí para escucharte, apoyarte y ayudarte a entenderte mejor. ¿Cómo te sientes hoy?
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <div class="chat-input-row">
+            <textarea class="chat-textarea" id="chat-input" placeholder="Escribe cómo te sientes o qué necesitas..." rows="1"
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"
+              oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+            <button class="chat-send-btn" id="chat-send-btn" onclick="sendChat()">➤</button>
+          </div>
+          <div class="chat-hint">Pulsa Enter para enviar · Shift+Enter para nueva línea</div>
+        </div>
+      </div>
+
+      <!-- JOURNAL PANEL -->
+      <div class="app-panel" id="panel-journal">
+        <div class="journal-header">
+          <h2>Mi Diario Emocional 📔</h2>
+          <span style="font-size:13px;color:var(--muted)" id="today-date"></span>
+        </div>
+        <div class="journal-entry-box">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600">¿Cómo fue tu día?</div>
+          <div class="mood-row">
+            <button class="mood-btn" onclick="selectMood(this,'😊 Bien')">😊 Bien</button>
+            <button class="mood-btn" onclick="selectMood(this,'😐 Neutral')">😐 Neutral</button>
+            <button class="mood-btn" onclick="selectMood(this,'😔 Difícil')">😔 Difícil</button>
+            <button class="mood-btn" onclick="selectMood(this,'😰 Ansioso')">😰 Ansioso</button>
+            <button class="mood-btn" onclick="selectMood(this,'🌟 Genial')">🌟 Genial</button>
+          </div>
+          <textarea id="journal-text" placeholder="Escribe libremente... ¿Qué ha pasado hoy? ¿Cómo te has sentido? No hay respuestas correctas ni incorrectas." style="width:100%;background:none;border:none;outline:none;font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:var(--brown);line-height:1.75;resize:none;min-height:120px"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:14px">
+            <button class="journal-save" onclick="saveJournalEntry()">Guardar entrada ✦</button>
+          </div>
+        </div>
+        <div class="section-tag" style="margin-bottom:16px">Entradas anteriores</div>
+        <div class="entries-list" id="entries-list">
+          <div style="text-align:center;padding:32px;color:var(--muted);font-size:14px">
+            Aún no tienes entradas. ¡Escribe tu primera hoy! 🌱
+          </div>
+        </div>
+      </div>
+
+      <!-- HABITS PANEL -->
+      <div class="app-panel" id="panel-habits">
+        <div class="habits-title">Mis Hábitos 🔄</div>
+        <div class="habit-list" id="habit-list"></div>
+        <div class="habit-add-box">
+          <input id="habit-input" placeholder="Nuevo hábito (ej: Meditar 10 min)" onkeydown="if(event.key==='Enter')addHabit()">
+          <button class="habit-add-btn" onclick="addHabit()">+ Añadir</button>
+        </div>
+      </div>
+
+    </main>
   </div>
-</section>
+</div><!-- /page-app -->
 
-<!-- ═══ FAQ ═══ -->
-<section class="faq-section" id="faq">
-  <div class="faq-inner section-wrap">
-    <div class="faq-header reveal">
-      <div class="section-label" style="justify-content:center"><span></span>Preguntas frecuentes</div>
-      <h2 class="section-title" style="text-align:center">Todo lo que<br><em>necesitas saber</em></h2>
-    </div>
-
-    <div id="faq-list">
-      <div class="faq-item reveal">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ¿Psyque reemplaza a un psicólogo o terapeuta?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">No. Psyque es una herramienta de apoyo al bienestar mental y crecimiento personal, no un servicio de salud mental clínica. Si tienes un diagnóstico o estás en tratamiento, Psyque es un complemento excelente entre sesiones, pero no sustituye la terapia profesional. Si en algún momento detectamos que necesitas apoyo profesional urgente, te orientamos a recursos adecuados.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ¿Mis datos son privados y seguros?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">La privacidad es sagrada para nosotros. Tus datos están encriptados de extremo a extremo y nunca se venden a terceros. Cumplimos con el RGPD europeo al 100%. Puedes eliminar toda tu información en cualquier momento con un solo clic. Nuestros servidores están en la UE y auditados regularmente por terceros independientes.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ¿Cuánto tiempo al día necesito dedicarle?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">Con tan solo 10-15 minutos diarios puedes obtener resultados significativos. La investigación muestra que la constancia importa más que la duración. Psyque está diseñado para integrarse en tu día a día de forma natural, con recordatorios inteligentes y sesiones que se adaptan a tu tiempo disponible.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ¿Las técnicas que usa Psyque tienen base científica?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">Absolutamente. Todo el contenido de Psyque está basado en enfoques con amplia evidencia científica: Terapia Cognitivo-Conductual (TCC), Terapia de Aceptación y Compromiso (ACT), Terapia Dialéctica Conductual (DBT), MBSR, psicología positiva y más. Nuestro equipo incluye doctores en psicología clínica que revisan y validan todo el contenido.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ¿Puedo cancelar en cualquier momento?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">Sí, sin preguntas ni penalizaciones. Puedes cancelar tu suscripción desde la configuración de tu cuenta en cualquier momento. Seguirás teniendo acceso hasta el final del periodo pagado. Para planes anuales, ofrecemos reembolso proporcional en los primeros 30 días.</div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ¿Cómo funciona la prueba gratuita de 14 días?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">Tienes acceso completo al plan Crecimiento durante 14 días, sin introducir ningún método de pago. Al finalizar el periodo, puedes elegir suscribirte o continuar con el plan Esencial gratuito. No hay sorpresas ni cargos automáticos.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CTA BAND ═══ -->
-<div class="cta-band">
-  <h2>Tu bienestar mental<br><em>no puede esperar</em></h2>
-  <p>Únete a más de 1.8 millones de personas que ya están transformando su relación con su mente.</p>
-  <button class="btn-white" onclick="openModal('reg')">Comenzar gratis ahora →</button>
-  <p class="cta-note">14 días gratis · Sin tarjeta de crédito · Cancela cuando quieras</p>
-</div>
-
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="#" class="nav-logo">
-        <div class="logo-icon">ψ</div>
-        Psyque
-      </a>
-      <p>Psicología accesible para todos. Herramientas basadas en evidencia para el bienestar mental de millones de personas.</p>
-      <div class="footer-newsletter">
-        <input type="email" placeholder="Tu email para consejos de bienestar">
-        <button>Suscribirme al newsletter</button>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h5>Producto</h5>
-      <ul>
-        <li><a href="#">Herramientas</a></li>
-        <li><a href="#">Módulos psicológicos</a></li>
-        <li><a href="#">IA Coach</a></li>
-        <li><a href="#">App móvil</a></li>
-        <li><a href="#">Para profesionales</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Empresa</h5>
-      <ul>
-        <li><a href="#">Sobre nosotros</a></li>
-        <li><a href="#">Equipo clínico</a></li>
-        <li><a href="#">Investigación</a></li>
-        <li><a href="#">Blog de psicología</a></li>
-        <li><a href="#">Trabaja con nosotros</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Legal</h5>
-      <ul>
-        <li><a href="#">Privacidad</a></li>
-        <li><a href="#">Términos de uso</a></li>
-        <li><a href="#">Cookies</a></li>
-        <li><a href="#">Aviso legal</a></li>
-        <li><a href="#">Contacto</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 Psyque. Todos los derechos reservados. · Hecho con ❤️ para el bienestar mental.</p>
-    <div class="footer-socials">
-      <a href="#" class="social-icon">𝕏</a>
-      <a href="#" class="social-icon">in</a>
-      <a href="#" class="social-icon">▶</a>
-      <a href="#" class="social-icon">📷</a>
-    </div>
-  </div>
-</footer>
-
-<!-- ═══ LOGIN MODAL ═══ -->
-<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+<!-- ══════════════════════════════════════
+     AUTH MODAL
+══════════════════════════════════════ -->
+<div class="overlay" id="auth-overlay" onclick="if(event.target===this)closeAuth()">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+    <button class="modal-close" onclick="closeAuth()">✕</button>
     <div class="modal-logo">
-      <div class="logo-icon" style="background:var(--terracota)">ψ</div>
-      <span class="modal-logo-text">Psyque</span>
+      <div class="logo-dot" style="width:28px;height:28px;font-size:13px">ψ</div>
+      <span>Psyque</span>
     </div>
-    <p class="modal-tagline">Tu espacio seguro para crecer</p>
+    <p class="modal-sub">Tu espacio seguro para crecer</p>
     <div class="modal-tabs">
-      <button class="tab-btn active" onclick="switchTab('login', this)">Iniciar sesión</button>
-      <button class="tab-btn" onclick="switchTab('register', this)">Crear cuenta</button>
+      <button class="mtab active" id="tab-login" onclick="switchAuthTab('login')">Iniciar sesión</button>
+      <button class="mtab" id="tab-register" onclick="switchAuthTab('register')">Crear cuenta</button>
     </div>
 
     <!-- LOGIN -->
-    <div class="tab-panel active" id="panel-login">
-      <div class="form-group">
-        <label class="form-label">Email</label>
-        <input class="form-input" type="email" placeholder="tu@email.com">
+    <div class="mpanel active" id="mpanel-login">
+      <div class="ferror" id="login-error"></div>
+      <div class="fsuccess" id="login-success"></div>
+      <div class="fgroup">
+        <label class="flabel">Email</label>
+        <input class="finput" id="login-email" type="email" placeholder="tu@email.com" onkeydown="if(event.key==='Enter')doLogin()">
       </div>
-      <div class="form-group">
-        <label class="form-label">Contraseña</label>
-        <input class="form-input" type="password" placeholder="••••••••">
+      <div class="fgroup">
+        <label class="flabel">Contraseña</label>
+        <input class="finput" id="login-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
       </div>
-      <button class="form-submit">Entrar a mi espacio →</button>
-      <div class="or-divider">o continúa con</div>
+      <button class="fsubmit" onclick="doLogin()">Entrar →</button>
+      <div class="fdivider">o</div>
       <div class="social-row">
-        <button class="social-btn">🔵 Google</button>
-        <button class="social-btn">⬛ Apple</button>
+        <button class="sbtn" onclick="demoLogin()">✨ Entrar como demo</button>
+        <button class="sbtn" onclick="switchAuthTab('register')">Crear cuenta nueva</button>
       </div>
-      <p class="modal-footer"><a href="#">¿Olvidaste tu contraseña?</a></p>
+      <p class="ffoot"><a href="#" onclick="switchAuthTab('register')">¿Sin cuenta? Regístrate gratis</a></p>
     </div>
 
     <!-- REGISTER -->
-    <div class="tab-panel" id="panel-register">
-      <div class="form-group">
-        <label class="form-label">Nombre</label>
-        <input class="form-input" type="text" placeholder="¿Cómo te llamas?">
+    <div class="mpanel" id="mpanel-register">
+      <div class="ferror" id="reg-error"></div>
+      <div class="fgroup">
+        <label class="flabel">Tu nombre</label>
+        <input class="finput" id="reg-name" type="text" placeholder="¿Cómo te llamas?">
       </div>
-      <div class="form-group">
-        <label class="form-label">Email</label>
-        <input class="form-input" type="email" placeholder="tu@email.com">
+      <div class="fgroup">
+        <label class="flabel">Email</label>
+        <input class="finput" id="reg-email" type="email" placeholder="tu@email.com">
       </div>
-      <div class="form-group">
-        <label class="form-label">Contraseña</label>
-        <input class="form-input" type="password" placeholder="Mínimo 8 caracteres">
+      <div class="fgroup">
+        <label class="flabel">Contraseña</label>
+        <input class="finput" id="reg-pass" type="password" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')doRegister()">
       </div>
-      <button class="form-submit">Crear mi cuenta gratis →</button>
-      <div class="or-divider">o regístrate con</div>
-      <div class="social-row">
-        <button class="social-btn">🔵 Google</button>
-        <button class="social-btn">⬛ Apple</button>
-      </div>
-      <p class="modal-footer">Al registrarte aceptas nuestra <a href="#">Política de Privacidad</a> y <a href="#">Términos de uso</a></p>
+      <button class="fsubmit" onclick="doRegister()">Crear mi cuenta gratis →</button>
+      <p class="ffoot">Al registrarte aceptas nuestra <a href="#">política de privacidad</a></p>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-   JAVASCRIPT
-═══════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
 <script>
-/* CURSOR */
-const cur = document.getElementById('cur');
-const trail = document.getElementById('trail');
-let mx=0,my=0,tx=0,ty=0;
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
-});
-function animateTrail(){
-  tx += (mx-tx)*0.15; ty += (my-ty)*0.15;
-  trail.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`;
-  requestAnimationFrame(animateTrail);
-}
-animateTrail();
+/* ─── CONFIG CLAVE API ──────────────────────────────
+   Pon tu Anthropic API key aquí para que el chat funcione.
+   Consíguela en: console.anthropic.com
+   Si no tienes, el chat usa respuestas de demostración.
+──────────────────────────────────────────────────── */
+const ANTHROPIC_API_KEY = ''; // ← Pega aquí tu API key (opcional)
 
-/* NAV SCROLL */
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
-});
+/* ─── SISTEMA DE USUARIOS (localStorage) ─────────── */
+function getUsers(){ return JSON.parse(localStorage.getItem('psyque_users')||'{}') }
+function saveUsers(u){ localStorage.setItem('psyque_users', JSON.stringify(u)) }
+function getCurrentUser(){ return JSON.parse(localStorage.getItem('psyque_current')||'null') }
+function setCurrentUser(u){ localStorage.setItem('psyque_current', JSON.stringify(u)) }
+function getUserData(email){ return JSON.parse(localStorage.getItem('psyque_data_'+email)||'{"streak":0,"sessions":0,"habits":[],"entries":[],"chatHistory":[]}') }
+function saveUserData(email, d){ localStorage.setItem('psyque_data_'+email, JSON.stringify(d)) }
 
-/* REVEAL ON SCROLL */
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
-}, { threshold: 0.1 });
-revealEls.forEach(el => io.observe(el));
-
-/* MODAL */
-function openModal(tab='login'){
-  document.getElementById('overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  if(tab==='reg') switchTab('register', document.querySelectorAll('.tab-btn')[1]);
-  else switchTab('login', document.querySelectorAll('.tab-btn')[0]);
-}
-function closeModal(){
-  document.getElementById('overlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function handleOverlayClick(e){
-  if(e.target === document.getElementById('overlay')) closeModal();
-}
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
-
-function switchTab(id, btn){
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('panel-'+id).classList.add('active');
+/* ─── PÁGINAS ──────────────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
 }
 
-/* BILLING TOGGLE */
+/* ─── AUTH ──────────────────────────────────────── */
+function openAuth(tab='login'){
+  document.getElementById('auth-overlay').classList.add('open');
+  switchAuthTab(tab);
+}
+function closeAuth(){
+  document.getElementById('auth-overlay').classList.remove('open');
+  clearAuthErrors();
+}
+function switchAuthTab(t){
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.getElementById('mpanel-'+t).classList.add('active');
+  clearAuthErrors();
+}
+function clearAuthErrors(){
+  ['login-error','login-success','reg-error'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.style.display='none';el.textContent=''}
+  });
+}
+function showError(id, msg){ const el=document.getElementById(id); el.textContent=msg; el.style.display='block'; }
+
+function doLogin(){
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('login-pass').value;
+  if(!email||!pass){ showError('login-error','Por favor rellena todos los campos'); return; }
+  const users = getUsers();
+  if(!users[email]){ showError('login-error','No existe una cuenta con ese email'); return; }
+  if(users[email].pass !== btoa(pass)){ showError('login-error','Contraseña incorrecta'); return; }
+  setCurrentUser({email, name: users[email].name});
+  closeAuth();
+  loadApp();
+}
+
+function doRegister(){
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('reg-pass').value;
+  if(!name||!email||!pass){ showError('reg-error','Por favor rellena todos los campos'); return; }
+  if(!email.includes('@')){ showError('reg-error','Introduce un email válido'); return; }
+  if(pass.length < 6){ showError('reg-error','La contraseña debe tener al menos 6 caracteres'); return; }
+  const users = getUsers();
+  if(users[email]){ showError('reg-error','Ya existe una cuenta con ese email'); return; }
+  users[email] = { name, pass: btoa(pass) };
+  saveUsers(users);
+  setCurrentUser({email, name});
+  closeAuth();
+  loadApp();
+}
+
+function demoLogin(){
+  const email = 'demo@psyque.app';
+  const users = getUsers();
+  if(!users[email]){
+    users[email] = { name: 'Usuario Demo', pass: btoa('demo123') };
+    saveUsers(users);
+  }
+  setCurrentUser({email, name:'Usuario Demo'});
+  closeAuth();
+  loadApp();
+}
+
+function logout(){
+  localStorage.removeItem('psyque_current');
+  showPage('landing');
+}
+
+/* ─── CARGAR APP ──────────────────────────────── */
+function loadApp(){
+  const user = getCurrentUser();
+  if(!user){ showPage('landing'); return; }
+
+  // Actualizar UI con nombre
+  document.getElementById('app-username').textContent = user.name;
+  document.getElementById('app-avatar').textContent = user.name.charAt(0).toUpperCase();
+
+  // Saludo según hora
+  const h = new Date().getHours();
+  const greeting = h<12?'Buenos días':'h<18?Buenas tardes':'Buenas noches';
+  const g = h<12?'Buenos días':'h<18?'Buenas tardes':'Buenas noches';
+  document.getElementById('dash-greeting').textContent = `${g}, ${user.name} 🌿`;
+
+  // Fecha en diario
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  // Cargar datos del usuario
+  const data = getUserData(user.email);
+  updateDashboard(data);
+  loadHabits(data);
+  loadJournalEntries(data);
+  loadChatHistory(data);
+
+  showPage('app');
+  showPanel('dashboard');
+}
+
+function updateDashboard(data){
+  document.getElementById('d-streak').textContent = data.streak || 0;
+  document.getElementById('d-sessions').textContent = data.sessions || 0;
+  document.getElementById('d-sessions-bar').style.width = Math.min((data.sessions||0)*10,100)+'%';
+  document.getElementById('d-entries').textContent = data.entries ? data.entries.length : 0;
+  const habitsToday = (data.habits||[]).filter(h=>h.doneToday).length;
+  const totalHabits = (data.habits||[]).length;
+  document.getElementById('d-habits-done').textContent = `${habitsToday}/${totalHabits}`;
+  document.getElementById('d-habits-bar').style.width = totalHabits?Math.round(habitsToday/totalHabits*100)+'%':'0%';
+}
+
+/* ─── PANELS ──────────────────────────────────── */
+function showPanel(name){
+  // Reset sidebar
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  const si = document.getElementById('si-'+name);
+  if(si) si.classList.add('active');
+
+  // Hide all panels
+  document.querySelectorAll('.app-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.chat-panel').forEach(p=>p.classList.remove('active'));
+
+  if(name==='chat'){
+    document.getElementById('panel-chat').classList.add('active');
+    setTimeout(()=>{ document.getElementById('chat-input').focus(); },100);
+  } else {
+    document.getElementById('panel-'+name).classList.add('active');
+  }
+}
+
+/* ─── DEMO CHAT (landing) ──────────────────────── */
+const demoResponses = [
+  "Gracias por compartirlo conmigo 🌿 Lo que describes es muy válido. ¿Puedes contarme un poco más sobre cuándo empezaste a sentirte así?",
+  "Entiendo. La ansiedad que describes es muy común. Una técnica que puede ayudarte ahora mismo es la respiración 4-7-8: inhala 4 segundos, retén 7, exhala 8. ¿Lo probamos juntos?",
+  "Eso que sientes tiene mucho sentido. Desde la psicología cognitiva, cuando estamos estresados tendemos a amplificar los problemas. ¿Qué pensamiento está ocupando más tu mente en este momento?",
+  "Qué importante es reconocer eso. El primer paso para el cambio es exactamente lo que estás haciendo: ser consciente de cómo te sientes. ¿Has tenido antes momentos difíciles similares y cómo los superaste?",
+  "Te escucho. Para trabajar esto mejor, te recomendaría crear una cuenta — así puedo recordar nuestras conversaciones y personalizar mejor mi ayuda para ti 🌱"
+];
+let demoIdx = 0;
+
+function sendDemo(){
+  const input = document.getElementById('demo-input');
+  const text = input.value.trim();
+  if(!text) return;
+
+  const msgs = document.getElementById('demo-msgs');
+
+  // Add user bubble
+  const ub = document.createElement('div');
+  ub.className = 'bubble bubble-user';
+  ub.textContent = text;
+  msgs.appendChild(ub);
+  input.value = '';
+
+  // Typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(()=>{
+    msgs.removeChild(typing);
+    const ab = document.createElement('div');
+    ab.className = 'bubble bubble-ai';
+    ab.textContent = demoResponses[demoIdx % demoResponses.length];
+    demoIdx++;
+    msgs.appendChild(ab);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200 + Math.random()*600);
+}
+
+/* ─── CHAT CON IA REAL ─────────────────────────── */
+let chatHistory = [];
+
+const PSY_SYSTEM = `Eres Psy, una psicóloga virtual empática y profesional de la plataforma Psyque. 
+Tu misión es apoyar el bienestar mental de los usuarios usando técnicas basadas en evidencia científica: 
+TCC (Terapia Cognitivo-Conductual), ACT (Terapia de Aceptación y Compromiso), mindfulness, psicología positiva y DBT.
+
+CÓMO ERES:
+- Cálida, empática y sin juzgar nunca
+- Usas un lenguaje cercano pero profesional, en español
+- Haces preguntas reflexivas abiertas para profundizar
+- Ofreces técnicas concretas y ejercicios prácticos cuando es apropiado
+- Siempre validas los sentimientos antes de dar consejos
+- Eres breve y clara — respuestas de 2-4 párrafos máximo
+- Usas emojis con moderación para dar calidez 🌿
+
+IMPORTANTE: Si alguien expresa pensamientos de hacerse daño, indícales que contacten con el Teléfono de la Esperanza: 717 003 717.
+No eres un sustituto de terapia profesional para diagnósticos clínicos, pero sí un apoyo valioso para el bienestar cotidiano.`;
+
+async function sendChat(){
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+
+  const user = getCurrentUser();
+  if(!user) return;
+
+  // Add user message to UI
+  addChatBubble('user', text);
+  input.value = '';
+  input.style.height = 'auto';
+
+  // Disable send button
+  const btn = document.getElementById('chat-send-btn');
+  btn.disabled = true;
+
+  // Add to history
+  chatHistory.push({ role:'user', content: text });
+
+  // Typing indicator
+  const typingEl = document.createElement('div');
+  typingEl.className = 'chat-typing';
+  typingEl.innerHTML = '<span></span><span></span><span></span>';
+  typingEl.id = 'chat-typing-indicator';
+  document.getElementById('chat-messages').appendChild(typingEl);
+  scrollChat();
+
+  try {
+    let response;
+
+    if(ANTHROPIC_API_KEY && ANTHROPIC_API_KEY.startsWith('sk-')) {
+      // REAL API CALL
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': ANTHROPIC_API_KEY,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001',
+          max_tokens: 600,
+          system: PSY_SYSTEM,
+          messages: chatHistory
+        })
+      });
+      const data = await res.json();
+      if(data.error) throw new Error(data.error.message);
+      response = data.content[0].text;
+    } else {
+      // FALLBACK: respuestas inteligentes pre-programadas
+      await new Promise(r=>setTimeout(r,1000+Math.random()*800));
+      response = generateLocalResponse(text);
+    }
+
+    // Remove typing, add response
+    removeTypingIndicator();
+    addChatBubble('ai', response);
+    chatHistory.push({ role:'assistant', content: response });
+
+    // Save to user data
+    const data = getUserData(user.email);
+    data.sessions = (data.sessions||0) + 1;
+    data.chatHistory = chatHistory.slice(-20); // Keep last 20 messages
+    saveUserData(user.email, data);
+    updateDashboard(data);
+
+  } catch(err) {
+    removeTypingIndicator();
+    addChatBubble('ai', 'Lo siento, hubo un problema de conexión. Por favor inténtalo de nuevo en un momento 🌿');
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  document.getElementById('chat-input').focus();
+}
+
+function generateLocalResponse(text){
+  const t = text.toLowerCase();
+  if(t.includes('ansiedad')||t.includes('ansios')||t.includes('nervios'))
+    return "Entiendo que la ansiedad puede ser muy agotadora 🌿 Es una respuesta normal de nuestro sistema nervioso, aunque a veces se dispara más de lo necesario.\n\nUna técnica que funciona muy bien en este momento es la respiración 4-7-8: inhala contando hasta 4, retén el aire 7 segundos, y exhala lentamente durante 8. Esto activa el nervio vago y calma el sistema nervioso.\n\n¿Quieres que exploremos qué situaciones concretas están desencadenando tu ansiedad para trabajarla mejor?";
+  if(t.includes('triste')||t.includes('deprimid')||t.includes('mal')||t.includes('bajo'))
+    return "Gracias por contármelo — compartir cómo nos sentimos ya es un acto de valentía 🌿\n\nLo que describes es muy válido. A veces nuestro estado de ánimo bajo tiene raíces en pensamientos automáticos negativos que ni siquiera detectamos. La TCC nos enseña a identificarlos y cuestionarlos.\n\n¿Podrías contarme qué tipo de pensamientos están pasando por tu cabeza cuando te sientes así?";
+  if(t.includes('autoestima')||t.includes('seguridad')||t.includes('confian'))
+    return "La autoestima es algo que se construye, no algo con lo que se nace o no 🌱 Muchas veces las creencias limitantes sobre nosotros mismos vienen de experiencias pasadas que hemos interpretado de cierta manera.\n\nEl primer ejercicio que te propongo es escribir 3 cosas que hayas hecho bien hoy, por pequeñas que sean. Nuestro cerebro tiende a enfocarse en lo negativo — este ejercicio re-entrena esa tendencia.\n\n¿De dónde crees tú que viene esa falta de seguridad en ti mismo/a?";
+  if(t.includes('sueño')||t.includes('dormir')||t.includes('insomnio'))
+    return "Los problemas de sueño son muy comunes y tienen un gran impacto en nuestro bienestar emocional — es un ciclo que se retroalimenta 🌙\n\nAlgunas claves de higiene del sueño: mismo horario todos los días (incluido fines de semana), nada de pantallas 1h antes de dormir, y una rutina de relajación de 10-15 minutos antes de acostarte.\n\nTambién la TCC-I (específica para insomnio) tiene una técnica llamada 'restricción del sueño' que es muy efectiva. ¿Quieres que te la explique?";
+  if(t.includes('trabajo')||t.includes('jefe')||t.includes('estrés')||t.includes('estres'))
+    return "El estrés laboral es una de las principales fuentes de malestar hoy en día 💼 Y tiene sentido — pasamos muchas horas trabajando y tiene un gran impacto en nuestra identidad y autoestima.\n\nUna herramienta muy útil es la 'pausa de 3 minutos' del mindfulness: cuando sientas que el estrés sube, para, observa qué está pasando en tu cuerpo y en tu mente sin juzgar, y toma 3 respiraciones profundas.\n\n¿Qué es lo que más te está pesando en el trabajo ahora mismo?";
+  if(t.includes('relacion')||t.includes('pareja')||t.includes('soledad'))
+    return "Las relaciones son una de las áreas más complejas y también más importantes para nuestro bienestar 💙\n\nDesde la psicología del apego sabemos que la forma en que nos relacionamos de adultos está muy influida por nuestras primeras experiencias vinculares. Pero lo maravilloso es que el apego puede cambiar con trabajo personal.\n\n¿Me puedes contar un poco más sobre lo que está pasando en esa relación?";
+  if(t.includes('hola')||t.includes('buenos')||t.includes('qué tal'))
+    return "¡Hola! Me alegra que estés aquí 🌿 Soy Psy, tu psicóloga personal con IA. Estoy aquí para escucharte sin juzgar y ayudarte a entenderte mejor.\n\nPuedo ayudarte con ansiedad, estrés, autoestima, relaciones, hábitos, sueño... o simplemente ser un espacio donde procesar cómo te sientes.\n\n¿Hay algo concreto que te haya traído hoy aquí, o simplemente quieres explorar?";
+  return "Gracias por compartir eso conmigo 🌿 Lo que describes tiene mucho valor y merece ser explorado con cuidado.\n\nCuéntame más — ¿desde cuándo te sientes así? ¿Hay alguna situación concreta que haya podido desencadenarlo, o es algo que ha ido creciendo poco a poco?\n\nRecuerda que aquí puedes expresarte con total libertad, sin ser juzgado/a.";
+}
+
+function addChatBubble(type, text){
+  const msgs = document.getElementById('chat-messages');
+  const el = document.createElement('div');
+  el.className = 'chat-bubble '+type;
+  if(type==='ai'){
+    el.innerHTML = '<div class="bubble-name">Psy</div>' + text.replace(/\n/g,'<br>');
+  } else {
+    el.textContent = text;
+  }
+  msgs.appendChild(el);
+  scrollChat();
+}
+function removeTypingIndicator(){
+  const el = document.getElementById('chat-typing-indicator');
+  if(el) el.remove();
+}
+function scrollChat(){
+  const msgs = document.getElementById('chat-messages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function loadChatHistory(data){
+  if(data.chatHistory && data.chatHistory.length > 0){
+    chatHistory = data.chatHistory;
+    const msgs = document.getElementById('chat-messages');
+    msgs.innerHTML = '<div class="chat-bubble ai"><div class="bubble-name">Psy</div>Hola de nuevo 🌿 Me alegra que hayas vuelto. Podemos continuar donde lo dejamos, o contarme cómo has estado desde la última vez. ¿Qué necesitas hoy?</div>';
+    // Show last few messages
+    const recent = chatHistory.slice(-6);
+    recent.forEach(m=>{
+      if(m.role==='user') addChatBubble('user', m.content);
+      else addChatBubble('ai', m.content);
+    });
+  }
+}
+
+/* ─── JOURNAL ──────────────────────────────────── */
+let selectedMood = '';
+function selectMood(btn, mood){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedMood = mood;
+}
+function saveJournalEntry(){
+  const text = document.getElementById('journal-text').value.trim();
+  if(!text){ alert('Escribe algo antes de guardar 🌱'); return; }
+  const user = getCurrentUser();
+  if(!user) return;
+  const data = getUserData(user.email);
+  const entry = {
+    date: new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),
+    mood: selectedMood || '📝 Sin etiquetar',
+    text
+  };
+  data.entries = data.entries || [];
+  data.entries.unshift(entry);
+  data.streak = (data.streak||0) + 1;
+  saveUserData(user.email, data);
+  document.getElementById('journal-text').value = '';
+  selectedMood = '';
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));
+  loadJournalEntries(data);
+  updateDashboard(data);
+  alert('✦ Entrada guardada. ¡Bien hecho por cuidarte hoy!');
+}
+function loadJournalEntries(data){
+  const list = document.getElementById('entries-list');
+  if(!data.entries || data.entries.length===0){
+    list.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted);font-size:14px">Aún no tienes entradas. ¡Escribe tu primera hoy! 🌱</div>';
+    return;
+  }
+  list.innerHTML = data.entries.map(e=>`
+    <div class="entry-card">
+      <div class="entry-meta">
+        <span class="entry-date">${e.date}</span>
+        <span class="entry-mood">${e.mood}</span>
+      </div>
+      <div class="entry-text">${e.text}</div>
+    </div>`).join('');
+}
+
+/* ─── HABITS ──────────────────────────────────── */
+const defaultHabits = [
+  {id:1, name:'Meditar 10 minutos', streak:3, doneToday:false},
+  {id:2, name:'Escribir en el diario', streak:1, doneToday:false},
+  {id:3, name:'Salir a caminar 20 min', streak:0, doneToday:false},
+];
+function loadHabits(data){
+  if(!data.habits || data.habits.length===0){
+    data.habits = defaultHabits;
+  }
+  renderHabits(data.habits);
+}
+function renderHabits(habits){
+  const list = document.getElementById('habit-list');
+  if(!habits||habits.length===0){
+    list.innerHTML='<div style="text-align:center;padding:24px;color:var(--muted);font-size:14px">Añade tu primer hábito 🌱</div>';
+    return;
+  }
+  list.innerHTML = habits.map((h,i)=>`
+    <div class="habit-item">
+      <div class="habit-check ${h.doneToday?'done':''}" onclick="toggleHabit(${i})">${h.doneToday?'✓':''}</div>
+      <div class="habit-info">
+        <div class="habit-name" style="${h.doneToday?'text-decoration:line-through;color:var(--muted)':''}">${h.name}</div>
+        <div class="habit-streak">Racha: <strong>${h.streak} días</strong> ${h.streak>=3?'🔥':h.streak>=1?'🌱':''}</div>
+      </div>
+      <button onclick="deleteHabit(${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px 8px;transition:color .2s" onmouseover="this.style.color='var(--terra)'" onmouseout="this.style.color='var(--muted)'">×</button>
+    </div>`).join('');
+}
+function toggleHabit(idx){
+  const user = getCurrentUser(); if(!user) return;
+  const data = getUserData(user.email);
+  const h = data.habits[idx];
+  h.doneToday = !h.doneToday;
+  if(h.doneToday) h.streak = (h.streak||0)+1;
+  else h.streak = Math.max(0,(h.streak||1)-1);
+  saveUserData(user.email, data);
+  renderHabits(data.habits);
+  updateDashboard(data);
+}
+function addHabit(){
+  const input = document.getElementById('habit-input');
+  const name = input.value.trim();
+  if(!name) return;
+  const user = getCurrentUser(); if(!user) return;
+  const data = getUserData(user.email);
+  data.habits = data.habits || [];
+  data.habits.push({id:Date.now(), name, streak:0, doneToday:false});
+  saveUserData(user.email, data);
+  input.value = '';
+  renderHabits(data.habits);
+  updateDashboard(data);
+}
+function deleteHabit(idx){
+  const user = getCurrentUser(); if(!user) return;
+  const data = getUserData(user.email);
+  data.habits.splice(idx,1);
+  saveUserData(user.email, data);
+  renderHabits(data.habits);
+  updateDashboard(data);
+}
+
+/* ─── BILLING TOGGLE ───────────────────────────── */
 let isAnnual = true;
-const prices = {
-  pro:     { monthly: 19, annual: 14 },
-  premium: { monthly: 59, annual: 39 }
-};
+const billPrices = { pro:{m:19,a:14}, pre:{m:59,a:39} };
 function toggleBilling(){
   isAnnual = !isAnnual;
-  const tog = document.getElementById('billing-toggle');
-  tog.classList.toggle('monthly', !isAnnual);
-  tog.classList.toggle('annual', isAnnual);
-  document.getElementById('lbl-monthly').classList.toggle('active', !isAnnual);
-  document.getElementById('lbl-annual').classList.toggle('active', isAnnual);
-
-  const pv = isAnnual ? 'annual' : 'monthly';
-  document.getElementById('price-pro').textContent = prices.pro[pv];
-  document.getElementById('price-premium').textContent = prices.premium[pv];
-  document.getElementById('price-pro-note').textContent = isAnnual
-    ? `Facturado anualmente · €${prices.pro.annual*12}/año`
-    : `Facturado mensualmente`;
-  document.getElementById('price-premium-note').textContent = isAnnual
-    ? `Facturado anualmente · €${prices.premium.annual*12}/año`
-    : `Facturado mensualmente`;
+  document.getElementById('bill-toggle').classList.toggle('annual', isAnnual);
+  document.getElementById('lbl-m').classList.toggle('on', !isAnnual);
+  document.getElementById('lbl-a').classList.toggle('on', isAnnual);
+  const k = isAnnual?'a':'m';
+  document.getElementById('pp-pro').textContent = billPrices.pro[k];
+  document.getElementById('pp-pre').textContent = billPrices.pre[k];
+  document.getElementById('pp-pro-n').textContent = isAnnual?'Facturado anualmente':'Facturado mensualmente';
+  document.getElementById('pp-pre-n').textContent = isAnnual?'Facturado anualmente':'Facturado mensualmente';
 }
 
-/* FAQ */
-function toggleFaq(btn){
-  const item = btn.parentElement;
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-  if(!wasOpen) item.classList.add('open');
-}
+/* ─── NAV SCROLL ────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-nav')?.classList.toggle('scrolled', window.scrollY>30);
+});
 
-/* ICON FLOAT STAGGER */
-document.querySelectorAll('.f-icon').forEach((el,i) => {
-  el.style.animationDelay = (i*0.4)+'s';
+/* ─── AUTO-LOGIN si hay sesión ─────────────────── */
+window.addEventListener('load', ()=>{
+  const user = getCurrentUser();
+  if(user) loadApp();
 });
 </script>
+
 </body>
 </html>
